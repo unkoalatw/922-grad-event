@@ -2779,25 +2779,21 @@
       var exportBtn = document.getElementById('inline-export-btn');
       var resetBtn = document.getElementById('inline-reset-btn');
 
-      var SELECTOR = [
-        'header a',
-        '.hero-meta-bar span',
-        '.marquee-track span',
-        'main h1', 'main h2', 'main h3', 'main p',
-        'main span.eyebrow', 'main li',
-        'main a.btn-primary', 'main a.btn-secondary', 'main a.btn-paren',
-        'main button.filter-btn',
-        '.panel-box-head span', '.spec-cell span',
-        '#schedule-container h3', '#schedule-container p', '#schedule-container span',
-        'footer p', 'footer a'
-      ].join(', ');
-
       var saved = {};
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
 
       function getTargets() {
-        return Array.prototype.slice.call(document.querySelectorAll(SELECTOR)).filter(function (el) {
-          return !el.closest('#inline-edit-bar') && !el.querySelector('input, textarea, select, canvas, svg');
+        return Array.prototype.slice.call(document.querySelectorAll('header *, main *, footer *')).filter(function (el) {
+          if (el.closest('#inline-edit-bar')) return false;
+          if (/^(INPUT|TEXTAREA|SELECT|OPTION|CANVAS|SVG|PATH|SCRIPT|STYLE|BR|HR)$/i.test(el.tagName)) return false;
+          if (el.querySelector('input, textarea, select, canvas, svg')) return false;
+          if (el.children.length === 0) return el.textContent.trim().length > 0;
+          if (/^(BUTTON|A|H1|H2|H3|P|LI)$/i.test(el.tagName)) {
+            return Array.prototype.some.call(el.childNodes, function (n) {
+              return n.nodeType === 3 && n.textContent.trim().length > 0;
+            });
+          }
+          return false;
         });
       }
 
