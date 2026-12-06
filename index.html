@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>922/GRAD — 畢業系列活動 · 畢冊照片徵集 · 影片剪輯徵選</title>
-  <meta name="description" content="922 畢業系列活動主頁：包含畢業時程表、畢冊照片徵集（含座號命名與 Google Drive 上傳）、畢業影片剪輯徵選活動，以及 922OS 畢業專屬網站。" />
+  <meta name="description" content="922 畢業系列活動主頁：包含畢冊照片徵集、畢業影片剪輯徵選、922OS 畢業專屬網站與黑白紀念通行證。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #ffffff;
@@ -123,12 +126,13 @@
     }
 
     .section-title {
-      font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
       font-weight: 900;
-      line-height: 1.12;
+      line-height: 1.15;
       letter-spacing: -0.03em;
       margin: 0;
-      max-width: 22ch;
+      max-width: 28ch;
+      text-wrap: balance;
     }
 
     .section-block {
@@ -157,12 +161,16 @@
       letter-spacing: -0.01em;
       border: 1px solid var(--ink);
       border-radius: 0;
-      transition: background-color 140ms ease, color 140ms ease;
+      transition: background-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 120ms ease;
     }
 
     .btn-primary:hover {
       background: var(--bg);
       color: var(--ink);
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: translate(1px, 1px);
     }
 
     .btn-secondary {
@@ -178,7 +186,7 @@
       letter-spacing: -0.01em;
       border: 1px solid var(--ink);
       border-radius: 0;
-      transition: background-color 140ms ease, color 140ms ease;
+      transition: background-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 120ms ease;
     }
 
     .btn-secondary:hover {
@@ -229,8 +237,10 @@
       top: 0;
       z-index: 40;
       height: var(--header-h);
-      background: var(--bg);
-      border-bottom: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid transparent;
       transition: border-color 140ms ease;
     }
 
@@ -441,12 +451,11 @@
     }
 
     .hero-title {
-      font-size: clamp(2.35rem, 5.4vw, 4.35rem);
+      font-size: clamp(2.05rem, 3.9vw, 3.15rem);
       font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
       margin: 0 0 22px 0;
-      max-width: 14ch;
     }
 
     .hero-copy {
@@ -465,8 +474,9 @@
     }
 
     .raster-frame {
-      border: 1px solid var(--rule);
+      border: 1.5px solid var(--ink);
       background: var(--bg);
+      box-shadow: 6px 6px 0 var(--ink);
     }
 
     .raster-canvas-wrap {
@@ -529,11 +539,11 @@
     }
 
     .hero-days-strip {
-      margin-top: 40px;
+      margin-top: 44px;
       display: grid;
       grid-template-columns: 1fr;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
     }
 
     @media (min-width: 720px) {
@@ -544,13 +554,14 @@
 
     .hero-day-cell {
       display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      padding: 18px 16px;
       border-bottom: 1px solid var(--rule-soft);
       text-align: left;
       width: 100%;
+      transition: background-color 140ms ease;
     }
 
     .hero-day-cell:last-child {
@@ -564,14 +575,23 @@
         border-right: 1px solid var(--rule);
       }
 
-      .hero-day-cell:first-child {
-        padding-left: 0;
-      }
-
       .hero-day-cell:last-child {
         border-right: 0;
-        padding-right: 0;
       }
+    }
+
+    .hero-day-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-day-cell:hover {
+      background: var(--tint);
     }
 
     .hero-day-cell:hover strong {
@@ -580,7 +600,7 @@
     }
 
     .hero-day-label {
-      font-size: 0.875rem;
+      font-size: 0.75rem;
       color: var(--muted);
     }
 
@@ -1039,7 +1059,17 @@
     .text-input:focus, .select-input:focus, .textarea-input:focus {
       outline: 2px solid var(--ink);
       outline-offset: 1px;
-      background: var(--bg);
+      background-color: var(--bg);
+    }
+
+    .select-input {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 36px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%230a0a0a' stroke-width='1.75' stroke-linecap='square'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
     }
 
     .file-drop {
@@ -1222,17 +1252,23 @@
     .film-queue {
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--rule);
+      gap: 10px;
     }
 
     .film-entry {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--rule-soft);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px 20px;
+      transition: border-color 140ms ease;
+    }
+
+    .film-entry:hover {
+      border-color: var(--ink);
     }
 
     .film-entry-title {
@@ -1249,9 +1285,10 @@
       font-size: 0.8125rem;
       font-weight: 700;
       white-space: nowrap;
+      transition: background-color 120ms ease, color 120ms ease;
     }
 
-    .vote-btn.is-voted {
+    .vote-btn:hover, .vote-btn.is-voted {
       background: var(--ink);
       color: var(--bg);
     }
@@ -1259,7 +1296,8 @@
     /* 922OS Portal Showcase */
     .portal-card {
       margin-top: 32px;
-      border: 1px solid var(--rule);
+      border: 1.5px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
       display: grid;
       grid-template-columns: 1fr;
       background: var(--bg);
@@ -1279,22 +1317,71 @@
       gap: 24px;
     }
 
+    .portal-feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .portal-feature-list li {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .portal-feature-idx {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
     .portal-preview {
-      border-top: 1px solid var(--rule);
+      border-top: 1.5px solid var(--ink);
       background: var(--ink);
       color: var(--bg);
-      padding: 24px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
       gap: 18px;
     }
 
     @media (min-width: 880px) {
       .portal-preview {
         border-top: 0;
-        border-left: 1px solid var(--rule);
+        border-left: 1.5px solid var(--ink);
       }
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--bg);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .portal-launch-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--bg);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .portal-launch-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
     }
 
     .os-window {
@@ -1306,10 +1393,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 8px 12px;
       border-bottom: 1px solid var(--bg);
       font-family: var(--font-mono);
       font-size: 0.75rem;
+    }
+
+    .os-titlebar span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .os-body {
@@ -1337,44 +1430,36 @@
     }
 
     /* Badge Studio */
-    .badge-studio-grid {
-      margin-top: 32px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    @media (min-width: 880px) {
-      .badge-studio-grid {
-        grid-template-columns: minmax(0, 1fr) 380px;
-        gap: 44px;
+    @media (min-width: 900px) {
+      .pass-studio {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       }
     }
 
-    .badge-preview-box {
-      display: flex;
-      flex-direction: column;
+    .pass-preview-tray {
       align-items: center;
-      gap: 14px;
-      border: 1px solid var(--rule);
-      padding: 20px;
-      background: var(--tint);
+      justify-content: center;
+      text-align: center;
+      background-color: var(--tint);
+      background-image: radial-gradient(rgba(10, 10, 10, 0.1) 1px, transparent 1px);
+      background-size: 16px 16px;
     }
 
     #badge-canvas {
       display: block;
       width: 100%;
-      max-width: 340px;
+      max-width: 310px;
       height: auto;
-      border: 1px solid var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
       background: var(--bg);
     }
 
     /* Footer */
     .site-footer {
-      border-top: 1px solid var(--rule);
-      padding-block: 40px 56px;
+      background: var(--tint);
+      border-top: 1.5px solid var(--ink);
+      padding-block: 44px 56px;
       font-size: 0.875rem;
     }
 
@@ -1395,17 +1480,29 @@
 
     .floating-top {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
+      right: 16px;
+      bottom: 16px;
       z-index: 35;
       background: var(--bg);
-      border: 1px solid var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
       padding: 6px 12px;
-      font-size: 0.875rem;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.8125rem;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 140ms ease, visibility 140ms ease;
+      transition: opacity 140ms ease, visibility 140ms ease, background-color 120ms ease, color 120ms ease;
+    }
+
+    @media (max-width: 640px) {
+      .floating-top {
+        padding: 5px 9px;
+        font-size: 0.75rem;
+        right: 12px;
+        bottom: 12px;
+      }
     }
 
     .floating-top.is-visible {
@@ -1510,16 +1607,25 @@
 
         <div class="hero-days-strip" aria-label="Graduation event phases">
           <button type="button" class="hero-day-cell" data-jump-day="10">
+            <div class="hero-day-top">
+              <span>01 / PHOTO CALL</span>
+              <span>→</span>
+            </div>
             <strong class="tabular">12/30前 — 畢冊照片徵集</strong>
-            <span class="hero-day-label">Photo Call</span>
           </button>
           <button type="button" class="hero-day-cell" data-jump-day="11">
-            <strong class="tabular">會考完兩週前— 畢業影片剪輯徵選</strong>
-            <span class="hero-day-label">Film Selection</span>
+            <div class="hero-day-top">
+              <span>02 / FILM SELECTION</span>
+              <span>→</span>
+            </div>
+            <strong class="tabular">會考完兩週前 — 畢業影片剪輯徵選</strong>
           </button>
           <button type="button" class="hero-day-cell" data-jump-day="12">
+            <div class="hero-day-top">
+              <span>03 / CEREMONY</span>
+              <span>→</span>
+            </div>
             <strong class="tabular">畢業典禮當天 — 畢業典禮 &amp; 922OS</strong>
-            <span class="hero-day-label">Ceremony</span>
           </button>
         </div>
       </div>
@@ -1654,37 +1760,34 @@
         <span class="eyebrow">(Graduation Film Selection)</span>
         <h2 class="section-title">畢業影片剪輯徵選：剪出屬於 922 的回憶錄。</h2>
 
-        <div class="split-grid">
-          <div>
-            <div class="panel-box" style="margin-bottom: 24px;">
-              <div class="panel-box-head">
-                <h3>徵選組別與剪輯規範</h3>
-                <span class="tabular">(MP4 / MOV · 1080p+)</span>
+        <div class="upload-studio">
+          <div class="upload-studio-main">
+            <div class="panel-box-head">
+              <h3>徵選組別與報名</h3>
+              <span class="tabular">(MP4 / MOV · 1080p+)</span>
+            </div>
+
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--muted);">
+              只要你有素材、有節奏感，歡迎單人或組隊報名。影片檔案同樣須標上代表座號（如 <code style="font-family:var(--font-mono);">922_14.mp4</code>），入選作品將於班週會會播映並收錄於 <strong>922OS</strong>，甚者在畢業典禮播放。
+            </p>
+
+            <div class="specs-grid">
+              <div class="spec-cell">
+                <span class="track-tag track-solid">Main Cut</span>
+                <h3>年度回顧主片</h3>
+                <p>五分鐘， 涵蓋三年重要時刻與畢業感言收尾。</p>
               </div>
-              <p style="margin: 0; font-size: 0.9375rem; color: var(--muted);">
-                只要你有素材、有節奏感，歡迎單人或組隊報名。影片檔案同樣須標上代表座號（如 <code style="font-family:var(--font-mono);">922_14.mp4</code>），入選作品將於班週會會播映並收錄於 <strong>922OS</strong>，甚者在畢業典禮播放。
-              </p>
-              <div class="specs-grid">
-                <div class="spec-cell">
-                  <span class="track-tag track-solid">Main Cut</span>
-                  <h3>年度回顧主片</h3>
-                  <p>五分鐘， 涵蓋三年重要時刻與畢業感言收尾。</p>
-                </div>
-                <div class="spec-cell">
-                  <span class="track-tag track-outline">Outtakes</span>
-                  <h3>短剪</h3>
-                  <p>快節奏迷因、笑場花絮與教室日常。</p>
-                </div>
+              <div class="spec-cell">
+                <span class="track-tag track-outline">Outtakes</span>
+                <h3>短剪</h3>
+                <p>快節奏迷因、笑場花絮與教室日常。</p>
               </div>
             </div>
 
-            <div class="panel-box">
-              <div class="panel-box-head">
-                <h3>報名影片剪輯徵選</h3>
-                <span class="tabular">(MP4 / MOV)</span>
-              </div>
-              <form id="film-submit-form" style="display: flex; flex-direction: column; gap: 14px;">
-                <div class="field-row">
+            <div style="padding-top: 16px; border-top: 1px solid var(--rule-soft);">
+              <h4 style="margin: 0 0 14px 0; font-size: 1rem; font-weight: 900; letter-spacing: -0.015em;">報名影片剪輯徵選</h4>
+              <form id="film-submit-form" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="photo-field-row">
                   <label class="field-label">
                     代表座號 Seat No.
                     <input id="film-seat" type="number" min="1" max="60" class="text-input tabular" required placeholder="例如：14" />
@@ -1707,23 +1810,21 @@
                     <input id="film-duration" type="text" class="text-input tabular" value="05:00" placeholder="例如：05:00" maxlength="8" />
                   </label>
                 </div>
-                <div id="film-filename-preview" style="padding: 10px 12px; border: 1px solid var(--rule-soft); background: var(--tint); font-family: var(--font-mono); font-size: 0.75rem;">
-                  目標檔名：922_XX.mp4
-                </div>
-                <div style="display: flex; justify-content: flex-end;">
+                <div class="upload-action-bar">
+                  <span id="film-filename-preview" class="filename-chip">目標檔名：922_XX.mp4</span>
                   <button type="submit" class="btn-primary">加入徵選片單</button>
                 </div>
               </form>
             </div>
           </div>
 
-          <div class="panel-box">
-            <div class="panel-box-head">
-              <h3>徵選片單與線上投票</h3>
-              <span class="tabular" id="film-total-votes">(總票數: 0)</span>
+          <aside class="upload-studio-tray" aria-label="Film submissions and live voting">
+            <div class="tray-section-head">
+              <span style="font-size: 1rem; font-weight: 900;">徵選片單與線上投票</span>
+              <span class="tabular" id="film-total-votes" style="color: var(--muted); font-weight: 400;">(總票數: 0)</span>
             </div>
             <div id="film-queue-list" class="film-queue"></div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -1732,23 +1833,38 @@
     <section id="portal" class="section-block">
       <div class="container">
         <span class="eyebrow">(922OS · Official Graduation)</span>
-        <h2 class="section-title">歡迎來到 922OS — 我們的班級專屬畢業系統。</h2>
+        <h2 class="section-title">歡迎來到 922OS — <span style="white-space: nowrap;">我們的</span>班級專屬畢業系統。</h2>
 
         <div class="portal-card">
           <div class="portal-info">
             <div>
-              <p style="margin: 0 0 14px 0; font-size: 1.0625rem; font-weight: 700;">
+              <p style="margin: 0 0 12px 0; font-size: 1.0625rem; font-weight: 700;">
                 專為 922 班打造的線上畢業紀念空間，把三年來的照片、回憶、對話與互動收進此專案中。
               </p>
               <p style="margin: 0 0 18px 0; color: var(--muted); font-size: 0.9375rem;">
                 無論用電腦或手機打開瀏覽器，都能像操作電腦桌面一樣點開各種專屬 App。使用專屬班級信箱（<code style="font-family:var(--font-mono);">@922os.com</code> ）與個人密碼登入即可完整互動；手機用戶也可「加入主畫面」當作 App 使用。
               </p>
-              <ul style="margin: 0; padding-left: 18px; font-size: 0.9375rem; display: flex; flex-direction: column; gap: 8px;">
-                <li><strong>班級相簿：</strong>依活動主題整理照片、雙擊點愛心與留言；並可一鍵打包下載完整相簿（ZIP 原圖／JSON）。</li>
-                <li><strong>班級回溫室：</strong>支援全班大群聊與同學一對一私聊，訊息即時送達、可收回或編輯，所有對話皆經過加密保護。</li>
-                <li><strong>學生名冊 &amp; 互動座位表：</strong>收錄頭像、座號、個人語錄與能力雷達圖；點開教室座位表，登入後還能親自換位子。</li>
-                <li><strong>回憶里程碑 &amp; 時光膠囊：</strong>用時間軸記錄開學、比賽、畢旅到畢業典禮，支援 Emoji 共鳴，並收錄導師畢業信與紀念影片。</li>
-                <li><strong>班級互動小工具：</strong>班級投票 &amp; 匿名樹洞、即時塗鴉白板 &amp; 桌面便利貼、班級點唱機 &amp; 語音廣播。</li>
+              <ul class="portal-feature-list">
+                <li>
+                  <span class="portal-feature-idx">01</span>
+                  <div><strong>班級相簿：</strong>依活動主題整理照片、雙擊點愛心與留言；並可一鍵打包下載完整相簿（ZIP 原圖／JSON）。</div>
+                </li>
+                <li>
+                  <span class="portal-feature-idx">02</span>
+                  <div><strong>班級回溫室：</strong>支援全班大群聊與同學一對一私聊，訊息即時送達、可收回或編輯，所有對話皆經過加密保護。</div>
+                </li>
+                <li>
+                  <span class="portal-feature-idx">03</span>
+                  <div><strong>學生名冊 &amp; 互動座位表：</strong>收錄頭像、座號、個人語錄與能力雷達圖；點開教室座位表，登入後還能親自換位子。</div>
+                </li>
+                <li>
+                  <span class="portal-feature-idx">04</span>
+                  <div><strong>回憶里程碑 &amp; 時光膠囊：</strong>用時間軸記錄開學、比賽、畢旅到畢業典禮，支援 Emoji 共鳴，並收錄導師畢業信與紀念影片。</div>
+                </li>
+                <li>
+                  <span class="portal-feature-idx">05</span>
+                  <div><strong>班級互動小工具：</strong>班級投票 &amp; 匿名樹洞、即時塗鴉白板 &amp; 桌面便利貼、班級點唱機 &amp; 語音廣播。</div>
+                </li>
               </ul>
             </div>
 
@@ -1784,8 +1900,8 @@
               </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.8125rem;">
-              <span>STATUS: ONLINE</span>
-              <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">LAUNCH 922OS ↗</a>
+              <span><span class="status-dot" aria-hidden="true"></span>STATUS: ONLINE</span>
+              <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="portal-launch-btn">LAUNCH 922OS ↗</a>
             </div>
           </div>
         </div>
@@ -1798,52 +1914,71 @@
         <span class="eyebrow">(Graduation Credential)</span>
         <h2 class="section-title">列印你的 922 畢業紀念通行證。</h2>
 
-        <div class="badge-studio-grid">
-          <form class="panel-box" id="badge-form" onsubmit="return false;">
-            <div class="field-row">
-              <label class="field-label">
-                姓名 Name
-                <input id="badge-name" type="text" class="text-input" value="922 畢業生" maxlength="28" />
-              </label>
-              <label class="field-label">
-                班級 / 座號 Class &amp; Seat
-                <input id="badge-handle" type="text" class="text-input" value="CLASS 922 · #01" maxlength="30" />
-              </label>
+        <div class="upload-studio pass-studio">
+          <div class="upload-studio-main">
+            <div class="panel-box-head">
+              <h3>客製化你的紀念證</h3>
+              <span class="tabular" id="badge-serial-head" style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted);">922-4091</span>
             </div>
 
-            <div class="field-row">
-              <label class="field-label">
-                活動身分 Role
-                <select id="badge-role" class="select-input">
-                  <option value="Graduate">Graduate 畢業生</option>
-                  <option value="Photo Team">Photo Team 畢冊攝影</option>
-                  <option value="Film Editor">Film Editor 影片剪輯</option>
-                  <option value="Mentor">Mentor 師長貴賓</option>
-                </select>
-              </label>
-
-              <label class="field-label">
-                黑白光柵紋樣 Pattern
-                <select id="badge-pattern" class="select-input">
-                  <option value="Bayer 4x4">Bayer 4×4 Dither</option>
-                  <option value="Automata">Automata 細胞矩陣</option>
-                  <option value="Pixel Mosaic">Pixel Mosaic 雜訊塊</option>
-                  <option value="Signal Bars">Signal Bars 音訊柱</option>
-                </select>
-              </label>
+            <div class="upload-steps">
+              <span><strong>01</strong> 填寫姓名與座號</span>
+              <span><strong>02</strong> 選擇身分與光柵紋樣</span>
+              <span><strong>03</strong> 下載高解析 PNG</span>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-top: 6px;">
-              <button id="badge-download-btn" type="button" class="btn-primary">下載黑白紀念證 PNG</button>
-              <button id="badge-randomize-btn" type="button" class="btn-paren">(Randomize)</button>
-              <button id="badge-copy-serial-btn" type="button" class="btn-paren tabular">(Copy serial: 922-4091)</button>
-            </div>
-          </form>
+            <form id="badge-form" onsubmit="return false;" style="display: flex; flex-direction: column; gap: 16px; flex: 1;">
+              <div class="field-row">
+                <label class="field-label">
+                  姓名 Name
+                  <input id="badge-name" type="text" class="text-input" value="922 畢業生" maxlength="28" />
+                </label>
+                <label class="field-label">
+                  班級 / 座號 Class &amp; Seat
+                  <input id="badge-handle" type="text" class="text-input" value="CLASS 922 · #01" maxlength="30" />
+                </label>
+              </div>
 
-          <div class="badge-preview-box">
-            <canvas id="badge-canvas" width="720" height="1000" aria-label="Monochrome graduation credential preview"></canvas>
-            <div class="tabular" style="font-size: 0.8125rem; color: var(--muted);">720 × 1000 px · Monochrome Print Ready</div>
+              <div class="field-row">
+                <label class="field-label">
+                  活動身分 Role
+                  <select id="badge-role" class="select-input">
+                    <option value="Graduate">Graduate 畢業生</option>
+                    <option value="Photo Team">Photo Team 畢冊攝影</option>
+                    <option value="Film Editor">Film Editor 影片剪輯</option>
+                    <option value="Mentor">Mentor 師長貴賓</option>
+                  </select>
+                </label>
+
+                <label class="field-label">
+                  黑白光柵紋樣 Pattern
+                  <select id="badge-pattern" class="select-input">
+                    <option value="Bayer 4x4">Bayer 4×4 Dither</option>
+                    <option value="Automata">Automata 細胞矩陣</option>
+                    <option value="Pixel Mosaic">Pixel Mosaic 雜訊塊</option>
+                    <option value="Signal Bars">Signal Bars 音訊柱</option>
+                  </select>
+                </label>
+              </div>
+
+              <div style="font-size: 0.8125rem; color: var(--muted);">
+                所有繪製皆於瀏覽器本機即時產生，支援直接列印或存成手機桌布。
+              </div>
+
+              <div class="upload-action-bar" style="margin-top: auto;">
+                <button id="badge-download-btn" type="button" class="btn-primary">下載黑白紀念證 PNG</button>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;">
+                  <button id="badge-randomize-btn" type="button" class="btn-paren">(Randomize)</button>
+                  <button id="badge-copy-serial-btn" type="button" class="btn-paren tabular">(Copy serial: 922-4091)</button>
+                </div>
+              </div>
+            </form>
           </div>
+
+          <aside class="upload-studio-tray pass-preview-tray" aria-label="Monochrome graduation credential preview">
+            <canvas id="badge-canvas" width="720" height="1000" aria-label="Monochrome graduation credential preview"></canvas>
+            <div class="tabular" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);">720 × 1000 px · Monochrome Print Ready</div>
+          </aside>
         </div>
       </div>
     </section>
@@ -2680,7 +2815,7 @@
         var html = '';
 
         if (state.films.length === 0) {
-          list.innerHTML = '<div class="empty-state" style="margin-top:12px;"><span>目前尚無影片報名，請於左側填寫座號與作品名稱加入徵選。</span></div>';
+          list.innerHTML = '<div style="padding: 24px 16px; background: var(--bg); border: 1px dashed var(--rule-soft); text-align: center; font-size: 0.8125rem; color: var(--muted);">目前尚無影片報名 — 於左側填寫座號與作品名稱即可加入徵選片單。</div>';
           document.getElementById('film-total-votes').textContent = '(總票數: 0)';
           return;
         }
@@ -2761,6 +2896,8 @@
         var b = state.badge;
         var serial = '922-' + String(b.seed).padStart(4, '0');
         document.getElementById('badge-copy-serial-btn').textContent = '(Copy serial: ' + serial + ')';
+        var serialHead = document.getElementById('badge-serial-head');
+        if (serialHead) serialHead.textContent = serial;
 
         badgeCtx.fillStyle = '#ffffff';
         badgeCtx.fillRect(0, 0, W, H);
