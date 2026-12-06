@@ -1454,10 +1454,9 @@
                 <input id="photo-file-input" type="file" accept="image/*" multiple class="sr-only" />
                 <input id="photo-folder-input" type="file" webkitdirectory multiple class="sr-only" />
 
-                <label style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8125rem; cursor: pointer;">
-                  <input id="photo-compress-toggle" type="checkbox" checked />
-                  <span>極速壓縮上傳（長邊 ≤ 2800px，縮減約 80% 體積並啟用 3 路並行加速）</span>
-                </label>
+                <div style="margin-top: 10px; font-size: 0.8125rem; color: var(--muted);">
+                  原圖直傳模式：不經 Base64 編碼、不壓縮畫質，保留 100% 原始檔案並啟用 3 路並行上傳
+                </div>
 
                 <div id="photo-progress-wrap" class="upload-progress-wrap">
                   <div class="upload-progress-track"><div id="photo-progress-fill" class="upload-progress-fill"></div></div>
@@ -2218,11 +2217,11 @@
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
       }
 
-      function buildRenamedPhotoFilename(file, index, forceJpg) {
+      function buildRenamedPhotoFilename(file, index) {
         var seat = padSeat(document.getElementById('photo-seat').value);
         var cat = document.getElementById('photo-category').value || 'Daily';
         var ext = 'jpg';
-        if (!forceJpg && file && file.name && file.name.indexOf('.') !== -1) {
+        if (file && file.name && file.name.indexOf('.') !== -1) {
           ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
         }
         var seq = index + 1 < 10 ? '0' + (index + 1) : String(index + 1);
@@ -2231,16 +2230,14 @@
 
       function renderPhotoRenameList() {
         var ul = document.getElementById('photo-rename-list');
-        var compressOn = document.getElementById('photo-compress-toggle').checked;
         if (state.selectedPhotoFiles.length === 0) {
-          var sampleName = buildRenamedPhotoFilename({ name: 'photo.jpg' }, 0, compressOn);
+          var sampleName = buildRenamedPhotoFilename({ name: 'photo.jpg' }, 0);
           ul.innerHTML = '<li><span>範例檔名預覽</span><strong>' + escapeHtml(sampleName) + '</strong></li>';
           return;
         }
         var html = '';
         state.selectedPhotoFiles.forEach(function (item, idx) {
-          var isJpgConv = compressOn && item.file.size > 900 * 1024 && item.file.type !== 'image/gif';
-          var targetName = buildRenamedPhotoFilename(item.file, idx, isJpgConv);
+          var targetName = buildRenamedPhotoFilename(item.file, idx);
           html += '<li>' +
             '<span>' + escapeHtml(item.file.name) + ' (' + formatBytes(item.file.size) + ') → <strong>' + escapeHtml(targetName) + '</strong></span>' +
             '<span style="display:inline-flex; align-items:center; gap:8px;">' +
@@ -2323,7 +2320,6 @@
 
       document.getElementById('photo-seat').addEventListener('input', renderPhotoRenameList);
       document.getElementById('photo-category').addEventListener('change', renderPhotoRenameList);
-      document.getElementById('photo-compress-toggle').addEventListener('change', renderPhotoRenameList);
 
       var photoFileInput = document.getElementById('photo-file-input');
       var photoFolderInput = document.getElementById('photo-folder-input');
@@ -2386,63 +2382,12 @@
         document.getElementById('photo-receipt').textContent = '已匯出 ' + state.selectedPhotoFiles.length + ' 個含座號檔名檔案';
       });
 
-      function fileToBase64(file) {
-        return new Promise(function (resolve, reject) {
-          var reader = new FileReader();
-          reader.onload = function () {
-            var res = String(reader.result || '');
-            var comma = res.indexOf(',');
-            resolve(comma !== -1 ? res.slice(comma + 1) : res);
-          };
-          reader.onerror = function () { reject(new Error('read error')); };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function compressImageForUpload(file) {
-        return new Promise(function (resolve) {
-          if (file.size <= 900 * 1024 || file.type === 'image/gif') {
-            fileToBase64(file).then(function (b64) {
-              resolve({ base64: b64, mimeType: file.type || 'image/jpeg', converted: false });
-            }).catch(function () { resolve(null); });
-            return;
-          }
-          var img = new Image();
-          var objUrl = URL.createObjectURL(file);
-          img.onload = function () {
-            URL.revokeObjectURL(objUrl);
-            var maxEdge = 2800;
-            var w = img.naturalWidth || img.width;
-            var h = img.naturalHeight || img.height;
-            var scale = Math.min(1, maxEdge / Math.max(w, h));
-            var tw = Math.max(1, Math.round(w * scale));
-            var th = Math.max(1, Math.round(h * scale));
-            var canvas = document.createElement('canvas');
-            canvas.width = tw;
-            canvas.height = th;
-            var ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, tw, th);
-            var dataUrl = canvas.toDataURL('image/jpeg', 0.88);
-            var comma = dataUrl.indexOf(',');
-            resolve({ base64: dataUrl.slice(comma + 1), mimeType: 'image/jpeg', converted: true });
-          };
-          img.onerror = function () {
-            URL.revokeObjectURL(objUrl);
-            fileToBase64(file).then(function (b64) {
-              resolve({ base64: b64, mimeType: file.type || 'image/jpeg', converted: false });
-            }).catch(function () { resolve(null); });
-          };
-          img.src = objUrl;
-        });
-      }
-
       document.getElementById('photo-submit-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         var seat = padSeat(document.getElementById('photo-seat').value);
         var cat = document.getElementById('photo-category').value;
         var cap = document.getElementById('photo-caption').value.trim();
         var receiptEl = document.getElementById('photo-receipt');
-        var compressOn = document.getElementById('photo-compress-toggle').checked;
         if (seat === 'XX' || !cap) return;
 
         if (state.selectedPhotoFiles.length === 0) {
@@ -2466,38 +2411,23 @@
             var item = state.selectedPhotoFiles[idx];
             if (!item || item.status === '已上傳 ✓') continue;
 
-            item.status = compressOn ? '壓縮中…' : '讀取中…';
+            var targetName = buildRenamedPhotoFilename(item.file, idx);
+            item.status = '原圖上傳中…';
             renderPhotoRenameList();
 
-            var payloadData = compressOn
-              ? await compressImageForUpload(item.file)
-              : await fileToBase64(item.file).then(function (b64) {
-                  return { base64: b64, mimeType: item.file.type || 'image/jpeg', converted: false };
-                }).catch(function () { return null; });
-
-            if (!payloadData) {
-              item.status = '讀取失敗';
-              renderPhotoRenameList();
-              continue;
-            }
-
-            var targetName = buildRenamedPhotoFilename(item.file, idx, payloadData.converted);
-            item.status = '上傳中…';
-            renderPhotoRenameList();
+            var qs = new URLSearchParams({
+              filename: targetName,
+              mimeType: item.file.type || 'application/octet-stream',
+              seat: seat,
+              category: cat,
+              caption: cap
+            });
 
             try {
-              await fetch(GAS_ENDPOINT, {
+              await fetch(GAS_ENDPOINT + '?' + qs.toString(), {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({
-                  filename: targetName,
-                  mimeType: payloadData.mimeType,
-                  seat: seat,
-                  category: cat,
-                  caption: cap,
-                  base64: payloadData.base64
-                })
+                body: item.file
               });
               item.status = '已上傳 ✓';
               state.photos.unshift({ id: '922-PHO-' + seat + '-' + idx, seat: seat, category: cat, caption: cap, filename: targetName });
@@ -2519,7 +2449,7 @@
         }
         await Promise.all(workers);
 
-        receiptEl.textContent = '完成：' + completed + ' / ' + total + ' 個檔案已送出至 Google Drive';
+        receiptEl.textContent = '完成：' + completed + ' / ' + total + ' 個原圖已直傳至 Google Drive';
         document.getElementById('photo-caption').value = '';
       });
 
