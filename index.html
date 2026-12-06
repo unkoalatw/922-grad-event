@@ -1658,7 +1658,7 @@
                 <button type="button" class="chip-btn" data-raster-mode="pulse">Pulse</button>
               </div>
               <div class="raster-actions">
-                <span class="tabular" id="hero-fps-label">(12 fps)</span>
+                <span class="tabular" id="hero-fps-label">(60 fps)</span>
                 <button id="canvas-step-btn" type="button" class="btn-paren">(Step)</button>
                 <button id="canvas-clear-btn" type="button" class="btn-paren">(Clear)</button>
               </div>
@@ -2199,6 +2199,8 @@
       }
 
       // 1. Global Motion Toggle
+      var startHeroLoopFn = null;
+      var stopHeroLoopFn = null;
       function applyMotionState() {
         document.documentElement.setAttribute('data-motion', state.motion ? 'on' : 'off');
         var label = state.motion ? '(Motion: on)' : '(Motion: off)';
@@ -2207,7 +2209,9 @@
           btn.setAttribute('aria-pressed', state.motion ? 'false' : 'true');
         });
         var fpsEl = document.getElementById('hero-fps-label');
-        if (fpsEl) fpsEl.textContent = state.motion ? '(12 fps)' : '(Paused)';
+        if (fpsEl) fpsEl.textContent = state.motion ? '(60 fps)' : '(Paused)';
+        if (state.motion && startHeroLoopFn) startHeroLoopFn();
+        if (!state.motion && stopHeroLoopFn) stopHeroLoopFn();
       }
 
       document.querySelectorAll('[data-motion-toggle]').forEach(function (btn) {
@@ -2278,85 +2282,177 @@
       var heroTick = 0;
       var heroRipples = [];
       var lastHeroTime = 0;
+      var heroRafId = 0;
+      var heroVisible = true;
+      var heroLogicalW = 320;
+      var heroLogicalH = 200;
+      var cellXArr = new Int16Array(heroGridW);
+      var cellWArr = new Int16Array(heroGridW);
+      var cellYArr = new Int16Array(heroGridH);
+      var cellHArr = new Int16Array(heroGridH);
+      var darkRects = new Int16Array(heroGridW * heroGridH);
+      var midRects = new Int16Array(heroGridW * heroGridH);
 
       function sizeHeroCanvas() {
         var rect = heroCanvas.parentElement.getBoundingClientRect();
         var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var w = Math.max(320, Math.round(rect.width));
-        var h = Math.max(200, Math.round(rect.height));
-        heroCanvas.width = Math.round(w * dpr);
-        heroCanvas.height = Math.round(h * dpr);
+        heroLogicalW = Math.max(320, Math.round(rect.width));
+        heroLogicalH = Math.max(200, Math.round(rect.height));
+        heroCanvas.width = Math.round(heroLogicalW * dpr);
+        heroCanvas.height = Math.round(heroLogicalH * dpr);
         heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        var cw = heroLogicalW / heroGridW;
+        var ch = heroLogicalH / heroGridH;
+        for (var x = 0; x < heroGridW; x++) {
+          var x0 = Math.floor(x * cw);
+          var x1 = Math.floor((x + 1) * cw);
+          cellXArr[x] = x0;
+          cellWArr[x] = Math.max(1, x1 - x0);
+        }
+        for (var y = 0; y < heroGridH; y++) {
+          var y0 = Math.floor(y * ch);
+          var y1 = Math.floor((y + 1) * ch);
+          cellYArr[y] = y0;
+          cellHArr[y] = Math.max(1, y1 - y0);
+        }
         drawHeroFrame();
       }
 
-      function drawHeroFrame() {
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        var w = heroCanvas.width / dpr;
-        var h = heroCanvas.height / dpr;
-        var cellW = w / heroGridW;
-        var cellH = h / heroGridH;
+      function drawHeroFrame(dtScale) {
+        var w = heroLogicalW;
+        var h = heroLogicalH;
         var t = heroTick * 0.16;
+        var step = dtScale || 1;
 
         heroCtx.fillStyle = '#ffffff';
         heroCtx.fillRect(0, 0, w, h);
 
         for (var r = heroRipples.length - 1; r >= 0; r--) {
-          heroRipples[r].age += 1;
+          heroRipples[r].age += 0.2 * step;
           if (heroRipples[r].age > 26) heroRipples.splice(r, 1);
         }
 
-        for (var y = 0; y < heroGridH; y++) {
-          for (var x = 0; x < heroGridW; x++) {
-            var color = null;
-            var nx = x / heroGridW;
-            var ny = y / heroGridH;
+        var darkCount = 0;
+        var midCount = 0;
+        var mode = state.heroMode;
+        var hasRipples = heroRipples.length > 0;
+        var rippleLen = heroRipples.length;
 
+        for (var y = 0; y < heroGridH; y++) {
+          var ny = y / heroGridH;
+          var cosNy = mode === 'dither' ? Math.cos(ny * 4.0 - t * 0.7) : 0;
+          var sinNy = mode === 'grid' ? Math.sin(ny * 10 - t * 1.4) : 0;
+          var bayerRow = BAYER_4X4[y & 3];
+          var cyPulse = heroGridH / 2 + Math.cos(t * 0.6) * 5;
+          var dyPulse = y - cyPulse;
+
+          for (var x = 0; x < heroGridW; x++) {
+            var idx = y * heroGridW + x;
             var rippleHit = false;
-            for (var ri = 0; ri < heroRipples.length; ri++) {
-              var rp = heroRipples[ri];
-              var dist = Math.hypot(x - rp.x, y - rp.y);
-              if (Math.abs(dist - rp.age * 0.85) < 1.6) {
-                rippleHit = true;
-                break;
+
+            if (hasRipples) {
+              for (var ri = 0; ri < rippleLen; ri++) {
+                var rp = heroRipples[ri];
+                var dx = x - rp.x;
+                var dy = y - rp.y;
+                var dist = Math.sqrt(dx * dx + dy * dy);
+                if (Math.abs(dist - rp.age * 0.85) < 1.6) {
+                  rippleHit = true;
+                  break;
+                }
               }
             }
 
             if (rippleHit) {
-              color = '#0a0a0a';
-            } else if (state.heroMode === 'dither') {
-              var wave = 0.5 + 0.4 * Math.sin(nx * 5.2 + t) * Math.cos(ny * 4.0 - t * 0.7);
-              var th = (BAYER_4X4[y & 3][x & 3] + 0.5) / 16;
-              if (wave > th + 0.16) color = '#0a0a0a';
-              else if (wave > th + 0.02) color = '#9a9a9a';
-            } else if (state.heroMode === 'grid') {
-              var band = Math.sin(ny * 10 - t * 1.4) + Math.cos(nx * 4 + t * 0.5);
-              if (band > 0.75) color = '#0a0a0a';
-              else if (band > 0.2 && ((x + y) & 1) === 0) color = '#767676';
+              darkRects[darkCount++] = idx;
+            } else if (mode === 'dither') {
+              var nx = x / heroGridW;
+              var wave = 0.5 + 0.4 * Math.sin(nx * 5.2 + t) * cosNy;
+              var th = (bayerRow[x & 3] + 0.5) / 16;
+              if (wave > th + 0.16) darkRects[darkCount++] = idx;
+              else if (wave > th + 0.02) midRects[midCount++] = idx;
+            } else if (mode === 'grid') {
+              var nxGrid = x / heroGridW;
+              var band = sinNy + Math.cos(nxGrid * 4 + t * 0.5);
+              if (band > 0.75) darkRects[darkCount++] = idx;
+              else if (band > 0.2 && ((x + y) & 1) === 0) midRects[midCount++] = idx;
             } else {
-              var cx = heroGridW / 2 + Math.sin(t * 0.8) * 8;
-              var cy = heroGridH / 2 + Math.cos(t * 0.6) * 5;
-              var d = Math.hypot(x - cx, y - cy);
+              var cxPulse = heroGridW / 2 + Math.sin(t * 0.8) * 8;
+              var dxPulse = x - cxPulse;
+              var d = Math.sqrt(dxPulse * dxPulse + dyPulse * dyPulse);
               var ringStep = Math.floor(d - heroTick * 0.45);
-              if (ringStep % 5 === 0) color = '#0a0a0a';
-              else if (ringStep % 5 === 2 && ((x + y) & 1) === 0) color = '#a5a5a5';
+              if (ringStep % 5 === 0) darkRects[darkCount++] = idx;
+              else if (ringStep % 5 === 2 && ((x + y) & 1) === 0) midRects[midCount++] = idx;
             }
+          }
+        }
 
-            if (color) {
-              heroCtx.fillStyle = color;
-              heroCtx.fillRect(Math.floor(x * cellW), Math.floor(y * cellH), Math.ceil(cellW), Math.ceil(cellH));
-            }
+        if (midCount > 0) {
+          heroCtx.fillStyle = mode === 'grid' ? '#767676' : (mode === 'pulse' ? '#a5a5a5' : '#9a9a9a');
+          for (var m = 0; m < midCount; m++) {
+            var mi = midRects[m];
+            var mx = mi % heroGridW;
+            var my = (mi / heroGridW) | 0;
+            heroCtx.fillRect(cellXArr[mx], cellYArr[my], cellWArr[mx], cellHArr[my]);
+          }
+        }
+
+        if (darkCount > 0) {
+          heroCtx.fillStyle = '#0a0a0a';
+          for (var k = 0; k < darkCount; k++) {
+            var di = darkRects[k];
+            var dxIdx = di % heroGridW;
+            var dyIdx = (di / heroGridW) | 0;
+            heroCtx.fillRect(cellXArr[dxIdx], cellYArr[dyIdx], cellWArr[dxIdx], cellHArr[dyIdx]);
           }
         }
       }
 
-      function heroLoop(ts) {
-        if (state.motion && ts - lastHeroTime >= 83) {
-          lastHeroTime = ts;
-          heroTick += 1;
-          drawHeroFrame();
+      function stopHeroLoop() {
+        if (heroRafId) {
+          window.cancelAnimationFrame(heroRafId);
+          heroRafId = 0;
         }
-        window.requestAnimationFrame(heroLoop);
+        lastHeroTime = 0;
+      }
+
+      function heroLoop(ts) {
+        if (!state.motion || !heroVisible || document.hidden) {
+          heroRafId = 0;
+          lastHeroTime = 0;
+          return;
+        }
+        if (!lastHeroTime) lastHeroTime = ts;
+        var dt = Math.min(ts - lastHeroTime, 50);
+        lastHeroTime = ts;
+        var dtScale = dt / 16.6667;
+        heroTick += 0.22 * dtScale;
+        drawHeroFrame(dtScale);
+        heroRafId = window.requestAnimationFrame(heroLoop);
+      }
+
+      function startHeroLoop() {
+        if (!heroRafId && state.motion && heroVisible && !document.hidden) {
+          lastHeroTime = 0;
+          heroRafId = window.requestAnimationFrame(heroLoop);
+        }
+      }
+
+      startHeroLoopFn = startHeroLoop;
+      stopHeroLoopFn = stopHeroLoop;
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stopHeroLoop();
+        else startHeroLoop();
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          heroVisible = entries[0] ? entries[0].isIntersecting : true;
+          if (heroVisible) startHeroLoop();
+          else stopHeroLoop();
+        }, { threshold: 0.01 }).observe(heroCanvas);
       }
 
       function addHeroRipple(clientX, clientY) {
@@ -2365,7 +2461,7 @@
         var gy = Math.floor(((clientY - rect.top) / rect.height) * heroGridH);
         heroRipples.push({ x: gx, y: gy, age: 0 });
         if (heroRipples.length > 16) heroRipples.shift();
-        if (!state.motion) drawHeroFrame();
+        if (!state.motion) drawHeroFrame(1);
       }
 
       var isPointerDown = false;
@@ -2375,7 +2471,7 @@
       });
       window.addEventListener('pointerup', function () { isPointerDown = false; });
       heroCanvas.addEventListener('pointermove', function (e) {
-        if (isPointerDown || (e.pointerType === 'mouse' && heroTick % 2 === 0)) {
+        if (isPointerDown || (e.pointerType === 'mouse' && ((heroTick * 5) | 0) % 2 === 0)) {
           addHeroRipple(e.clientX, e.clientY);
         }
       });
@@ -2386,23 +2482,23 @@
           document.querySelectorAll('[data-raster-mode]').forEach(function (b) {
             b.classList.toggle('is-active', b === btn);
           });
-          drawHeroFrame();
+          drawHeroFrame(1);
         });
       });
 
       document.getElementById('canvas-step-btn').addEventListener('click', function () {
         heroTick += 1;
-        drawHeroFrame();
+        drawHeroFrame(5);
       });
 
       document.getElementById('canvas-clear-btn').addEventListener('click', function () {
         heroRipples = [];
-        drawHeroFrame();
+        drawHeroFrame(1);
       });
 
-      window.addEventListener('resize', sizeHeroCanvas);
+      window.addEventListener('resize', sizeHeroCanvas, { passive: true });
       sizeHeroCanvas();
-      window.requestAnimationFrame(heroLoop);
+      startHeroLoop();
 
       document.querySelectorAll('[data-jump-day]').forEach(function (btn) {
         btn.addEventListener('click', function () {
