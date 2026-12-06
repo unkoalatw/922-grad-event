@@ -847,17 +847,33 @@
       line-height: 1.5;
     }
 
-    .panel-box, .portal-card {
+    .panel-box, .portal-card, .badge-preview-box {
       box-shadow: 5px 5px 0 var(--ink);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .spec-cell, .os-module {
+    .spec-cell {
       transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
-    .spec-cell:hover, .os-module:hover {
+    .spec-cell:hover {
       transform: translate(-2px, -2px);
       box-shadow: 4px 4px 0 var(--ink);
       background-color: var(--tint);
+    }
+    .os-module {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .os-module:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--bg);
+      background-color: #1c1c1c;
+      border-color: var(--bg);
+    }
+    .photo-single-col {
+      margin-top: 28px;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
     .panel-box {
       border: 1px solid var(--rule);
@@ -920,7 +936,13 @@
       background: var(--tint);
       padding: 16px;
       font-size: 0.875rem;
+      cursor: pointer;
       transition: background-color 120ms ease, border-style 120ms ease;
+    }
+
+    .file-drop:hover {
+      border-style: solid;
+      background: var(--bg);
     }
 
     .file-drop.is-dragover {
@@ -1267,7 +1289,7 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="#programme">Programme</a>
+        <!-- <a href="#programme">Programme</a> -->
         <a href="#photos">Photo Call</a>
         <a href="#film">Film Selection</a>
         <a href="#portal">922OS</a>
@@ -1290,7 +1312,7 @@
     </div>
 
     <nav class="menu-overlay-nav" aria-label="Full screen navigation">
-      <a href="#programme" data-overlay-link>活動時程 <small>Programme</small></a>
+      <!-- <a href="#programme" data-overlay-link>活動時程 <small>Programme</small></a> -->
       <a href="#photos" data-overlay-link>畢冊照片徵集 <small>Photo Call</small></a>
       <a href="#film" data-overlay-link>畢業影片剪輯徵選 <small>Film Selection</small></a>
       <a href="#portal" data-overlay-link>畢業專屬網站 <small>922OS</small></a>
@@ -1321,7 +1343,7 @@
             <div class="hero-ctas">
               <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">開啟 922OS↗</a>
               <a href="#photos" class="btn-secondary">投稿畢冊照片</a>
-              <a href="#programme" class="btn-paren">(Programme ↓)</a>
+              <a href="#film" class="btn-paren">(Film Selection ↓)</a>
             </div>
           </div>
 
@@ -1400,11 +1422,9 @@
         <span class="eyebrow">(Yearbook Photo Call )</span>
         <h2 class="section-title">畢冊照片徵集</h2>
 
-        <div class="split-grid">
-          <div>
-            <div style="padding: 16px; border: 1px solid var(--rule); background: var(--tint); font-size: 0.875rem;">
-              <strong class="tabular">檔名規範 ：</strong>請上傳目標檔案，並且告知31號你上傳了照片。
-            </div>
+        <div class="photo-single-col">
+          <div style="padding: 14px 16px; border: 1px solid var(--rule); background: var(--tint); font-size: 0.875rem;">
+            <strong class="tabular">檔名規範 ：</strong>請上傳目標檔案，並且告知31號你上傳了照片。
           </div>
 
           <div class="panel-box">
@@ -1420,20 +1440,10 @@
                   <input id="photo-seat" type="number" min="1" max="60" class="text-input tabular" required placeholder="例如：14" />
                 </label>
                 <label class="field-label">
-                  徵集分類
-                  <select id="photo-category" class="select-input">
-                    <option value="Daily">01 · 校園日常 Daily</option>
-                    <option value="Group">02 · 團體合照 Group</option>
-                    <option value="Club">03 · 社團後台 Club</option>
-                    <option value="Mentor">04 · 師長特寫 Mentor</option>
-                  </select>
+                  照片簡述（選填）
+                  <input id="photo-caption" type="text" class="text-input" placeholder="例如：校慶大隊接力（選填）" />
                 </label>
               </div>
-
-              <label class="field-label">
-                照片簡述與拍攝日期
-                <input id="photo-caption" type="text" class="text-input" required placeholder="例如：2026.11 校慶大隊接力前 5 分鐘" />
-              </label>
 
               <div id="photo-dropzone" class="file-drop">
                 <div style="font-weight: 700;">上傳多個照片或資料夾到此處</div>
@@ -1446,7 +1456,7 @@
                 <input id="photo-folder-input" type="file" webkitdirectory multiple class="sr-only" />
 
                 <div style="margin-top: 10px; font-size: 0.8125rem; color: var(--muted);">
-                  原圖直傳模式：不經 Base64 編碼、不壓縮畫質，保留 100% 原始檔案並啟用 3 路並行上傳
+                  點擊此區或拖放照片 · 原圖無損直傳（不壓縮畫質）
                 </div>
 
                 <div id="photo-progress-wrap" class="upload-progress-wrap">
@@ -1460,7 +1470,7 @@
               <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
                 <span id="photo-receipt" class="tabular" style="font-size: 0.8125rem; color: var(--muted);"></span>
                 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                  <button id="photo-download-renamed-btn" type="button" class="btn-secondary" style="padding: 10px 14px; font-size: 0.875rem;">下載改名檔案</button>
+                  <button id="photo-download-renamed-btn" type="button" class="btn-secondary" style="padding: 10px 14px; font-size: 0.875rem;">下載</button>
                   <button type="submit" class="btn-primary">上傳↗</button>
                 </div>
               </div>
@@ -1476,7 +1486,7 @@
     <section id="film" class="section-block">
       <div class="container">
         <span class="eyebrow">(Graduation Film Selection)</span>
-        <h2 class="section-title">畢業影片剪輯徵選：剪出屬於 922 的三分鐘。</h2>
+        <h2 class="section-title">畢業影片剪輯徵選：剪出屬於 922 的回憶錄。</h2>
 
         <div class="split-grid">
           <div>
@@ -1496,8 +1506,8 @@
                 </div>
                 <div class="spec-cell">
                   <span class="track-tag track-outline">Outtakes</span>
-                  <h3>幽默短剪 / NG 集</h3>
-                  <p>片長 0:45–1:30 · 快節奏迷因、笑場花絮與教室日常。</p>
+                  <h3>短剪</h3>
+                  <p>快節奏迷因、笑場花絮與教室日常。</p>
                 </div>
               </div>
             </div>
@@ -1505,7 +1515,7 @@
             <div class="panel-box">
               <div class="panel-box-head">
                 <h3>報名影片剪輯徵選</h3>
-                <span class="tabular">(Google Drive Upload)</span>
+                <span class="tabular">(MP4 / MOV)</span>
               </div>
               <form id="film-submit-form" style="display: flex; flex-direction: column; gap: 14px;">
                 <div class="field-row">
@@ -1517,8 +1527,7 @@
                     參賽組別
                     <select id="film-category" class="select-input">
                       <option value="MainCut">年度回顧主片 Main Cut</option>
-                      <option value="Outtakes">幽默短剪 Outtakes</option>
-                      <option value="MiniDoc">班級微紀錄 Mini Doc</option>
+                      <option value="Outtakes">短剪 Outtakes</option>
                     </select>
                   </label>
                 </div>
@@ -1529,11 +1538,11 @@
                   </label>
                   <label class="field-label">
                     片長 (MM:SS)
-                    <input id="film-duration" type="text" class="text-input tabular" required value="03:00" maxlength="8" />
+                    <input id="film-duration" type="text" class="text-input tabular" value="05:00" placeholder="例如：05:00" maxlength="8" />
                   </label>
                 </div>
                 <div id="film-filename-preview" style="padding: 10px 12px; border: 1px solid var(--rule-soft); background: var(--tint); font-family: var(--font-mono); font-size: 0.75rem;">
-                  目標檔名：922_XX_Film_MainCut.mp4
+                  目標檔名：922_XX.mp4
                 </div>
                 <div style="display: flex; justify-content: flex-end;">
                   <button type="submit" class="btn-primary">加入徵選片單</button>
@@ -2036,12 +2045,19 @@
       document.querySelectorAll('[data-jump-day]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var day = btn.getAttribute('data-jump-day');
-          state.dayFilter = day;
-          state.savedOnly = false;
-          syncScheduleFilters();
-          renderSchedule();
-          var target = document.getElementById('day-block-' + day) || document.getElementById('programme');
-          target.scrollIntoView({ behavior: state.motion ? 'smooth' : 'auto' });
+          var dayTargetMap = { '10': 'photos', '11': 'film', '12': 'portal' };
+          var progSection = document.getElementById('programme');
+          if (progSection) {
+            state.dayFilter = day;
+            state.savedOnly = false;
+            syncScheduleFilters();
+            renderSchedule();
+            var target = document.getElementById('day-block-' + day) || progSection;
+            if (target) target.scrollIntoView({ behavior: state.motion ? 'smooth' : 'auto' });
+          } else {
+            var sec = document.getElementById(dayTargetMap[day] || 'photos');
+            if (sec) sec.scrollIntoView({ behavior: state.motion ? 'smooth' : 'auto' });
+          }
         });
       });
 
@@ -2075,6 +2091,7 @@
 
       function renderSchedule() {
         var container = document.getElementById('schedule-container');
+        if (!container) return;
         var html = '';
         var total = 0;
 
@@ -2215,14 +2232,12 @@
 
       function buildRenamedPhotoFilename(file, index) {
         var seat = padSeat(document.getElementById('photo-seat').value);
-        var catEl = document.getElementById('photo-category');
-        var cat = (catEl && catEl.value) ? catEl.value : 'Photo';
         var ext = 'jpg';
         if (file && file.name && file.name.indexOf('.') !== -1) {
           ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
         }
         var seq = index + 1 < 10 ? '0' + (index + 1) : String(index + 1);
-        return '922_' + seat + '_' + cat + '_' + seq + '.' + ext;
+        return '922_' + seat + '_' + seq + '.' + ext;
       }
 
       function renderPhotoRenameList() {
@@ -2308,16 +2323,13 @@
         var html = '';
         state.photos.slice(0, 6).forEach(function (item) {
           html += '<div class="submission-item">' +
-            '<span><strong>922 #' + escapeHtml(item.seat) + '</strong> · ' + escapeHtml(item.caption) + ' <code style="font-family:var(--font-mono); font-size:0.75rem;">[' + escapeHtml(item.filename) + ']</code></span>' +
-            '<span class="track-tag track-outline">' + escapeHtml(item.category) + '</span>' +
+            '<span><strong>922 #' + escapeHtml(item.seat) + '</strong>' + (item.caption ? ' · ' + escapeHtml(item.caption) : '') + ' <code style="font-family:var(--font-mono); font-size:0.75rem;">[' + escapeHtml(item.filename) + ']</code></span>' +
             '</div>';
         });
         log.innerHTML = html;
       }
 
       document.getElementById('photo-seat').addEventListener('input', renderPhotoRenameList);
-      var photoCatEl = document.getElementById('photo-category');
-      if (photoCatEl) photoCatEl.addEventListener('change', renderPhotoRenameList);
 
       var photoFileInput = document.getElementById('photo-file-input');
       var photoFolderInput = document.getElementById('photo-folder-input');
@@ -2343,6 +2355,11 @@
       photoFolderInput.addEventListener('change', function (e) { appendPhotoFiles(e.target.files); });
 
       var photoDropzone = document.getElementById('photo-dropzone');
+      photoDropzone.addEventListener('click', function (e) {
+        if (e.target.closest('button') || e.target.closest('input') || e.target.closest('.rename-preview-list') || e.target.closest('.contact-sheet')) return;
+        photoFileInput.value = '';
+        photoFileInput.click();
+      });
       ['dragenter', 'dragover'].forEach(function (evName) {
         photoDropzone.addEventListener(evName, function (e) {
           e.preventDefault();
@@ -2383,11 +2400,9 @@
       document.getElementById('photo-submit-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         var seat = padSeat(document.getElementById('photo-seat').value);
-        var catEl = document.getElementById('photo-category');
-        var cat = (catEl && catEl.value) ? catEl.value : 'Photo';
-        var cap = document.getElementById('photo-caption').value.trim();
+        var cap = document.getElementById('photo-caption').value.trim() || '922 畢冊投稿';
         var receiptEl = document.getElementById('photo-receipt');
-        if (seat === 'XX' || !cap) return;
+        if (seat === 'XX') return;
 
         if (state.selectedPhotoFiles.length === 0) {
           receiptEl.textContent = '請先拖曳或選擇至少一張照片';
@@ -2416,7 +2431,7 @@
 
             try {
               var formData = new FormData();
-              formData.append('album', TARGET_ALBUM + ' · ' + cat);
+              formData.append('album', TARGET_ALBUM);
               formData.append('author', '922 #' + seat);
               formData.append('caption', '[' + targetName + '] ' + cap);
               formData.append('file', item.file, targetName);
@@ -2448,7 +2463,7 @@
 
               var photoId = (resJson.photo && resJson.photo.id) ? resJson.photo.id : ('922-PHO-' + seat + '-' + idx);
               item.status = '已上傳 ✓';
-              state.photos.unshift({ id: photoId, seat: seat, category: cat, caption: cap, filename: targetName });
+              state.photos.unshift({ id: photoId, seat: seat, caption: cap, filename: targetName });
             } catch (err) {
               item.status = '失敗：' + (err.message || '請確認 922OS API 連線');
             }
@@ -2474,8 +2489,7 @@
       // 7. 畢業影片剪輯徵選：含座號檔名預覽與投票
       function updateFilmFilenamePreview() {
         var seat = padSeat(document.getElementById('film-seat').value);
-        var cat = document.getElementById('film-category').value || 'MainCut';
-        document.getElementById('film-filename-preview').textContent = '目標檔名：922_' + seat + '_Film_' + cat + '.mp4';
+        document.getElementById('film-filename-preview').textContent = '目標檔名：922_' + seat + '.mp4';
       }
 
       document.getElementById('film-seat').addEventListener('input', updateFilmFilenamePreview);
@@ -2532,11 +2546,11 @@
         var seat = padSeat(document.getElementById('film-seat').value);
         var title = document.getElementById('film-title').value.trim();
         var cat = document.getElementById('film-category').value;
-        var dur = document.getElementById('film-duration').value.trim() || '03:00';
+        var dur = document.getElementById('film-duration').value.trim() || '05:00';
         if (seat === 'XX' || !title) return;
 
         var id = 'f' + Date.now();
-        var filename = '922_' + seat + '_Film_' + cat + '.mp4';
+        var filename = '922_' + seat + '.mp4';
         state.films.unshift({ id: id, seat: seat, title: title, category: cat, duration: dur, filename: filename, votes: 1 });
         document.getElementById('film-title').value = '';
         renderFilmQueue();
