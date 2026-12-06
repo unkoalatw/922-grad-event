@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>922/GRAD — 日程與細節文案編輯器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0a0a0a;
+      --muted: #525252;
+      --surface: #f4f4f2;
+      --border: #0a0a0a;
+      --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-weight: 900; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand span { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 400; color: var(--muted); margin-left: 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      font-family: var(--font-sans); font-size: 0.875rem; font-weight: 700;
+      padding: 10px 16px; border: 1.5px solid var(--border);
+      background: var(--bg); color: var(--ink); cursor: pointer;
+    }
+    button:hover, .btn:hover { background: var(--ink); color: var(--bg); }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: #2b2b2b; }
+    main { max-width: 960px; margin: 0 auto; padding: 32px 24px 80px; }
+    .intro { background: var(--surface); border: 1.5px solid var(--border); padding: 20px; margin-bottom: 32px; }
+    .intro h1 { margin: 0 0 8px 0; font-weight: 900; font-size: 1.5rem; }
+    .intro p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+    .section-card { border: 1.5px solid var(--border); margin-bottom: 24px; background: var(--bg); }
+    .section-head {
+      background: var(--ink); color: var(--bg); padding: 12px 18px;
+      font-weight: 900; font-size: 1rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .section-head span { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; opacity: 0.8; }
+    .field-list { padding: 18px; display: flex; flex-direction: column; gap: 18px; }
+    .field-item { display: flex; flex-direction: column; gap: 6px; }
+    .field-label { display: flex; justify-content: space-between; align-items: center; font-size: 0.875rem; font-weight: 700; }
+    .field-key { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+    textarea, input[type="text"] {
+      width: 100%; font-family: var(--font-sans); font-size: 0.9375rem;
+      padding: 10px 12px; border: 1.5px solid var(--border); background: var(--bg); color: var(--ink); resize: vertical;
+    }
+    .field-tools { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--muted); }
+    .mini-btn { padding: 4px 10px; font-size: 0.75rem; border-width: 1px; }
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--bg);
+      padding: 12px 18px; font-size: 0.875rem; font-weight: 700; display: none; z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">922/GRAD <span>SCHEDULE &amp; DETAILS EDITOR</span></div>
+    <div class="actions">
+      <label class="btn" style="display:inline-flex;align-items:center;">
+        匯入 JSON
+        <input type="file" id="import-json" accept=".json,application/json" style="display:none;" />
+      </label>
+      <button type="button" id="reset-all">全部重設</button>
+      <button type="button" id="copy-json">複製 JSON</button>
+      <button type="button" id="export-json" class="btn-primary">匯出 JSON 檔案 ↗</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>922/GRAD 日程與其餘細節文案編輯器</h1>
+      <p>這裡收錄了主頁剩下的「<strong>活動日程表</strong>」、「<strong>照片四大分類</strong>」與「<strong>影片組別</strong>」文案。修改完成後點擊右上角「<strong>匯出 JSON 檔案</strong>」或「<strong>複製 JSON</strong>」傳給我，我就會幫你套用到主網站！</p>
+    </div>
+    <div id="editor-root"></div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    var DEFAULT_SECTIONS = [
+      {
+        id: 'schedule',
+        title: '01 / 活動日程表 (Programme)',
+        tag: '#programme',
+        fields: [
+          { key: 'day1_label', label: 'Day 1 標籤', type: 'text', value: '12/20 — 徵件起跑' },
+          { key: 'day2_label', label: 'Day 2 標籤', type: 'text', value: '12/25 — 剪輯初審' },
+          { key: 'day3_label', label: 'Day 3 標籤', type: 'text', value: '12/30 — 最終截止' },
+          { key: 's1_title', label: '場次 1 標題', type: 'text', value: '畢冊照片徵集正式開放' },
+          { key: 's1_abstract', label: '場次 1 說明', type: 'textarea', value: '彙整「校園日常」「團體合照」「社團後台」「師長特寫」四大分類投稿，檔名統一依座號命名並無損上傳。' },
+          { key: 's2_title', label: '場次 2 標題', type: 'text', value: '922OS 專屬網站素材封裝測試' },
+          { key: 's2_abstract', label: '場次 2 說明', type: 'textarea', value: '將校對完成的相簿圖檔建立索引，同步部署至 922OS 專屬網站。' },
+          { key: 's3_title', label: '場次 3 標題', type: 'text', value: '922OS 正式版發布與畢業茶會' },
+          { key: 's3_abstract', label: '場次 3 說明', type: 'textarea', value: '922OS 專屬網站正式公開開放瀏覽，共同回顧三年相片牆與留言板。' }
+        ]
+      },
+      {
+        id: 'photo_cats',
+        title: '02 / 畢冊照片四大分類說明',
+        tag: '#photos',
+        fields: [
+          { key: 'cat1_title', label: '分類 01 標題', type: 'text', value: '校園日常與教室角落' },
+          { key: 'cat1_desc', label: '分類 01 說明', type: 'textarea', value: '午休趴睡、黑板塗鴉、下課走廊與沒擦乾淨的粉筆灰。不限器材，手機原圖即可。' },
+          { key: 'cat2_title', label: '分類 02 標題', type: 'text', value: '班級與分組團體合照' },
+          { key: 'cat2_desc', label: '分類 02 說明', type: 'textarea', value: '運動會、校外教學、晚自習或段考結束後的合照，請附上拍攝時間與在場名單。' },
+          { key: 'cat3_title', label: '分類 03 標題', type: 'text', value: '社團活動與成發後台' },
+          { key: 'cat3_desc', label: '分類 03 說明', type: 'textarea', value: '器材搬運、彩排走位、比賽瞬間與流汗的後台紀錄，建議橫式高解析度原檔。' },
+          { key: 'cat4_title', label: '分類 04 標題', type: 'text', value: '師長特寫與經典板書' },
+          { key: 'cat4_desc', label: '分類 04 說明', type: 'textarea', value: '老師的背影、金句板書、批改考卷的瞬間，統一收錄於畢冊《教職員誌》單元。' }
+        ]
+      },
+      {
+        id: 'film_cats',
+        title: '03 / 畢業影片徵選組別',
+        tag: '#film',
+        fields: [
+          { key: 'film_main_title', label: 'Main Cut 標題', type: 'text', value: '年度回顧主片' },
+          { key: 'film_main_desc', label: 'Main Cut 說明', type: 'text', value: '片長 2:30–4:00 · 涵蓋三年重要時刻與畢業感言收尾。' },
+          { key: 'film_teaser_title', label: 'Teaser 標題', type: 'text', value: '快節奏預告短片' },
+          { key: 'film_teaser_desc', label: 'Teaser 說明', type: 'text', value: '片長 0:30–1:00 · 適合高張力卡點、迷因與日常快剪。' }
+        ]
+      }
+    ];
+
+    var state = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () { t.style.display = 'none'; }, 2400);
+    }
+
+    function render() {
+      var root = document.getElementById('editor-root');
+      root.innerHTML = '';
+      state.forEach(function (sec, sIdx) {
+        var card = document.createElement('section');
+        card.className = 'section-card';
+        card.innerHTML = '<div class="section-head">' + sec.title + '<span>' + sec.tag + '</span></div>';
+
+        var list = document.createElement('div');
+        list.className = 'field-list';
+
+        sec.fields.forEach(function (f, fIdx) {
+          var item = document.createElement('div');
+          item.className = 'field-item';
+
+          var label = document.createElement('div');
+          label.className = 'field-label';
+          label.innerHTML = '<span>' + f.label + '</span><span class="field-key">' + f.key + '</span>';
+
+          var input = f.type === 'textarea' ? document.createElement('textarea') : document.createElement('input');
+          if (f.type !== 'textarea') input.type = 'text';
+          if (f.type === 'textarea') input.rows = 2;
+          input.value = f.value;
+
+          var tools = document.createElement('div');
+          tools.className = 'field-tools';
+          var countSpan = document.createElement('span');
+          countSpan.textContent = f.value.length + ' 字';
+
+          var btnGroup = document.createElement('div');
+          btnGroup.style.display = 'flex';
+          btnGroup.style.gap = '6px';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'mini-btn';
+          copyBtn.textContent = '複製';
+          copyBtn.onclick = function () {
+            navigator.clipboard.writeText(input.value).then(function () { showToast('已複製：' + f.label); });
+          };
+
+          var resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'mini-btn';
+          resetBtn.textContent = '重設';
+          resetBtn.onclick = function () {
+            var defVal = DEFAULT_SECTIONS[sIdx].fields[fIdx].value;
+            f.value = defVal;
+            input.value = defVal;
+            countSpan.textContent = defVal.length + ' 字';
+            showToast('已重設：' + f.label);
+          };
+
+          input.addEventListener('input', function () {
+            f.value = input.value;
+            countSpan.textContent = input.value.length + ' 字';
+          });
+
+          btnGroup.appendChild(copyBtn);
+          btnGroup.appendChild(resetBtn);
+          tools.appendChild(countSpan);
+          tools.appendChild(btnGroup);
+
+          item.appendChild(label);
+          item.appendChild(input);
+          item.appendChild(tools);
+          list.appendChild(item);
+        });
+
+        card.appendChild(list);
+        root.appendChild(card);
+      });
+    }
+
+    function buildExportObject() {
+      var out = { _meta: { project: '922/GRAD-schedule', exportedAt: new Date().toISOString() } };
+      state.forEach(function (sec) {
+        out[sec.id] = {};
+        sec.fields.forEach(function (f) { out[sec.id][f.key] = f.value; });
+      });
+      return out;
+    }
+
+    document.getElementById('export-json').onclick = function () {
+      var jsonStr = JSON.stringify(buildExportObject(), null, 2);
+      var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '922-schedule-copywriting.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 922-schedule-copywriting.json');
+    };
+
+    document.getElementById('copy-json').onclick = function () {
+      var jsonStr = JSON.stringify(buildExportObject(), null, 2);
+      navigator.clipboard.writeText(jsonStr).then(function () { showToast('已複製完整 JSON 到剪貼簿'); });
+    };
+
+    document.getElementById('reset-all').onclick = function () {
+      state = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+      render();
+      showToast('已全部重設為預設文案');
+    };
+
+    document.getElementById('import-json').onchange = function (ev) {
+      var file = ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var data = JSON.parse(reader.result);
+          state.forEach(function (sec) {
+            if (data[sec.id]) {
+              sec.fields.forEach(function (f) {
+                if (typeof data[sec.id][f.key] === 'string') f.value = data[sec.id][f.key];
+              });
+            }
+          });
+          render();
+          showToast('已成功匯入 JSON');
+        } catch (e) {
+          showToast('JSON 格式錯誤，無法匯入');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    render();
+  </script>
+</body>
+</html>
