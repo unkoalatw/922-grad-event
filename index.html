@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-motion="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>922/GRAD — 畢業系列活動 · 畢冊照片徵集 · 影片剪輯徵選</title>
+  <meta name="description" content="922 畢業系列活動主頁：包含畢業時程表、畢冊照片徵集（含座號命名與 Google Drive 上傳）、畢業影片剪輯徵選活動，以及 922OS 畢業專屬網站。" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --tint: #f4f4f2;
+      --ink: #0a0a0a;
+      --muted: #5a5a5a;
+      --rule: #0a0a0a;
+      --rule-soft: #d4d4d0;
+      --font-sans: 'Helvetica Neue', 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-mono: 'SFMono-Regular', ui-monospace, 'Menlo', 'Consolas', monospace;
+      --max-w: 1180px;
+      --pad-x: 20px;
+      --header-h: 64px;
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --pad-x: 32px;
+        --header-h: 72px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      :root {
+        --pad-x: 48px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    [data-motion="off"] *,
+    [data-motion="off"] *::before,
+    [data-motion="off"] *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body.overlay-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin: 0 0 12px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0;
+      max-width: 22ch;
+    }
+
+    .section-block {
+      padding-block: 68px;
+      border-top: 1px solid var(--rule);
+      scroll-margin-top: var(--header-h);
+    }
+
+    @media (min-width: 900px) {
+      .section-block {
+        padding-block: 92px;
+      }
+    }
+
+    /* Buttons (Pure B&W) */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 13px 24px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 12px 20px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-paren {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      padding: 4px 0;
+      color: var(--ink);
+    }
+
+    .btn-paren:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Monochrome Rectangular Track Tags */
+    .track-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.35;
+      border-radius: 0;
+      letter-spacing: -0.01em;
+      border: 1px solid var(--ink);
+    }
+
+    .track-solid {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .track-outline {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background: var(--bg);
+      border-bottom: 1px solid transparent;
+      transition: border-color 140ms ease;
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--rule);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .wordmark-link {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .wordmark-svg {
+      display: block;
+      height: 20px;
+      width: auto;
+      fill: var(--ink);
+    }
+
+    @media (min-width: 840px) {
+      .wordmark-svg {
+        height: 22px;
+      }
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-desktop-only {
+      display: none;
+    }
+
+    @media (min-width: 840px) {
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 0.9375rem;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+      }
+
+      .desktop-nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .header-desktop-only {
+        display: inline-flex;
+      }
+    }
+
+    /* Full-Screen Menu Overlay (Inverted Monochrome Black) */
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--ink);
+      color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      padding: 20px var(--pad-x) 36px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 160ms ease, visibility 160ms ease;
+    }
+
+    .menu-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .menu-overlay .btn-paren {
+      color: var(--bg);
+    }
+
+    .menu-overlay :focus-visible {
+      outline: 2px solid var(--bg);
+      outline-offset: 2px;
+    }
+
+    .menu-overlay-top {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-height: 36px;
+      margin-bottom: 36px;
+      font-size: 0.9375rem;
+    }
+
+    .menu-overlay-nav {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+
+    .menu-overlay-nav a {
+      font-size: clamp(1.75rem, 6.4vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      padding-block: 2px;
+      transition: transform 140ms ease;
+    }
+
+    .menu-overlay-nav a small {
+      font-size: 0.42em;
+      font-weight: 400;
+      letter-spacing: 0;
+      margin-left: 10px;
+      opacity: 0.72;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .menu-overlay-nav a:hover {
+      transform: translateX(8px);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2px;
+    }
+
+    .menu-overlay-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .menu-overlay-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 14px 26px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      border: 1px solid var(--bg);
+      border-radius: 0;
+    }
+
+    .menu-overlay-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 24px;
+      padding-bottom: 56px;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding-top: 32px;
+        padding-bottom: 72px;
+      }
+    }
+
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-top: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 44px;
+        padding-top: 40px;
+      }
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 5.4vw, 4.35rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin: 0 0 22px 0;
+      max-width: 14ch;
+    }
+
+    .hero-copy {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 44ch;
+      margin: 0 0 26px 0;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 22px;
+    }
+
+    .raster-frame {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+    }
+
+    .raster-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .raster-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--rule);
+      background: var(--tint);
+      font-size: 0.8125rem;
+    }
+
+    .raster-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      padding: 4px 10px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border-radius: 0;
+    }
+
+    .chip-btn:hover {
+      background: var(--tint);
+    }
+
+    .chip-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .raster-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-days-strip {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    @media (min-width: 720px) {
+      .hero-days-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hero-day-cell {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      text-align: left;
+      width: 100%;
+    }
+
+    .hero-day-cell:last-child {
+      border-bottom: 0;
+    }
+
+    @media (min-width: 720px) {
+      .hero-day-cell {
+        padding: 18px 20px;
+        border-bottom: 0;
+        border-right: 1px solid var(--rule);
+      }
+
+      .hero-day-cell:first-child {
+        padding-left: 0;
+      }
+
+      .hero-day-cell:last-child {
+        border-right: 0;
+        padding-right: 0;
+      }
+    }
+
+    .hero-day-cell:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero-day-label {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Programme / Schedule */
+    .schedule-header {
+      margin-bottom: 28px;
+    }
+
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      padding: 14px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 40px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 5px 11px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border-radius: 0;
+    }
+
+    .filter-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .schedule-days {
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .day-block-head {
+      margin-bottom: 18px;
+    }
+
+    .day-numeral-svg {
+      display: block;
+      height: 84px;
+      width: auto;
+      fill: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .day-numeral-svg {
+        height: 104px;
+      }
+    }
+
+    .day-heading {
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin: 0 0 4px 0;
+    }
+
+    .day-doors {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .session-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .session-row {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .session-trigger {
+      width: 100%;
+      display: block;
+      text-align: left;
+      padding: 18px 0;
+    }
+
+    .session-trigger:hover .session-title {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    @media (min-width: 800px) {
+      .session-main-line {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 16px 24px;
+      }
+    }
+
+    .session-time {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 800px) {
+      .session-time {
+        margin-bottom: 0;
+      }
+    }
+
+    .session-title {
+      display: block;
+      font-size: 1.0625rem;
+      font-weight: 900;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .session-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .session-room-inline {
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .session-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.8125rem;
+    }
+
+    @media (min-width: 800px) {
+      .session-right-actions {
+        margin-top: 0;
+        justify-content: flex-end;
+      }
+    }
+
+    .save-inline-btn {
+      font-size: 0.8125rem;
+      padding: 3px 9px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .save-inline-btn.is-saved {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .session-detail {
+      display: none;
+      padding: 14px 0 20px 0;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    @media (min-width: 800px) {
+      .session-detail {
+        padding-left: 164px;
+      }
+    }
+
+    .session-row.is-expanded .session-detail {
+      display: block;
+    }
+
+    .session-abstract {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 0.9375rem;
+    }
+
+    .session-detail-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+      font-size: 0.875rem;
+    }
+
+    .empty-state {
+      padding: 24px 18px;
+      border: 1px solid var(--rule);
+      background: var(--tint);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.9375rem;
+    }
+
+    /* Two-column Editorial & Submission Grids */
+    .split-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 44px;
+      }
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+    }
+
+    @media (min-width: 560px) {
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .spec-cell {
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 18px;
+      background: var(--bg);
+    }
+
+    .spec-cell h3 {
+      margin: 8px 0 6px 0;
+      font-size: 1.0625rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .spec-cell p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .panel-box {
+      border: 1px solid var(--rule);
+      padding: 22px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .panel-box-head h3 {
+      margin: 0;
+      font-size: 1.1875rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .field-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      border-radius: 0;
+      font-size: 0.9375rem;
+      font-weight: 400;
+    }
+
+    .file-drop {
+      border: 1px dashed var(--ink);
+      background: var(--tint);
+      padding: 16px;
+      font-size: 0.875rem;
+      transition: background-color 120ms ease, border-style 120ms ease;
+    }
+
+    .file-drop.is-dragover {
+      border-style: solid;
+      background: var(--bg);
+      outline: 2px solid var(--ink);
+      outline-offset: -4px;
+    }
+
+    .drive-picker-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .drive-picker-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .drive-picker-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .upload-progress-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .upload-progress-wrap.is-active {
+      display: block;
+    }
+
+    .upload-progress-track {
+      width: 100%;
+      height: 10px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+    }
+
+    .upload-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ink);
+      transition: width 140ms ease;
+    }
+
+    .rename-preview-list {
+      margin: 10px 0 0 0;
+      padding: 0;
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rename-preview-list li {
+      padding: 6px 8px;
+      background: var(--bg);
+      border: 1px solid var(--rule-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      word-break: break-all;
+    }
+
+    .queue-remove-btn {
+      padding: 1px 6px;
+      border: 1px solid var(--ink);
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .queue-remove-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .contact-sheet {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .contact-thumb {
+      border: 1px solid var(--ink);
+      background: var(--tint);
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .contact-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1);
+      display: block;
+    }
+
+    .submission-log {
+      border-top: 1px solid var(--rule);
+      margin-top: 4px;
+    }
+
+    .submission-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule-soft);
+      font-size: 0.875rem;
+    }
+
+    /* Film Selection Cards */
+    .film-queue {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--rule);
+    }
+
+    .film-entry {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .film-entry-title {
+      font-size: 1.0625rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .vote-btn {
+      padding: 6px 12px;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .vote-btn.is-voted {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* 922OS Portal Showcase */
+    .portal-card {
+      margin-top: 32px;
+      border: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--bg);
+    }
+
+    @media (min-width: 880px) {
+      .portal-card {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      }
+    }
+
+    .portal-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .portal-preview {
+      border-top: 1px solid var(--rule);
+      background: var(--ink);
+      color: var(--bg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    @media (min-width: 880px) {
+      .portal-preview {
+        border-top: 0;
+        border-left: 1px solid var(--rule);
+      }
+    }
+
+    .os-window {
+      border: 1px solid var(--bg);
+      background: var(--ink);
+    }
+
+    .os-titlebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .os-body {
+      padding: 16px;
+      font-size: 0.875rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .os-module {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 10px;
+    }
+
+    .os-module strong {
+      display: block;
+      font-size: 0.875rem;
+      margin-bottom: 2px;
+    }
+
+    .os-module span {
+      font-size: 0.75rem;
+      opacity: 0.78;
+    }
+
+    /* Badge Studio */
+    .badge-studio-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (min-width: 880px) {
+      .badge-studio-grid {
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 44px;
+      }
+    }
+
+    .badge-preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--rule);
+      padding: 20px;
+      background: var(--tint);
+    }
+
+    #badge-canvas {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border: 1px solid var(--ink);
+      background: var(--bg);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 40px 56px;
+      font-size: 0.875rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px 40px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+    }
+
+    .floating-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 35;
+      background: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 6px 12px;
+      font-size: 0.875rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 140ms ease, visibility 140ms ease;
+    }
+
+    .floating-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .floating-top:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Sticky Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark-link" aria-label="922/GRAD home">
+        <svg class="wordmark-svg" viewBox="0 0 70 7" shape-rendering="crispEdges" role="img" aria-label="922/GRAD">
+          <path d="M1 0h5v1h-5ZM0 1h1v1h-1ZM6 1h1v1h-1ZM0 2h1v1h-1ZM6 2h1v1h-1ZM1 3h6v1h-6ZM6 4h1v1h-1ZM5 5h1v1h-1ZM1 6h4v1h-4ZM10 0h5v1h-5ZM9 1h1v1h-1ZM15 1h1v1h-1ZM15 2h1v1h-1ZM11 3h4v1h-4ZM10 4h1v1h-1ZM9 5h1v1h-1ZM9 6h7v1h-7ZM19 0h5v1h-5ZM18 1h1v1h-1ZM24 1h1v1h-1ZM24 2h1v1h-1ZM20 3h4v1h-4ZM19 4h1v1h-1ZM18 5h1v1h-1ZM18 6h7v1h-7ZM33 0h1v1h-1ZM32 1h1v1h-1ZM31 2h1v1h-1ZM30 3h1v1h-1ZM29 4h1v1h-1ZM28 5h1v1h-1ZM27 6h1v1h-1ZM37 0h5v1h-5ZM36 1h1v1h-1ZM42 1h1v1h-1ZM36 2h1v1h-1ZM36 3h1v1h-1ZM39 3h4v1h-4ZM36 4h1v1h-1ZM42 4h1v1h-1ZM36 5h1v1h-1ZM42 5h1v1h-1ZM37 6h5v1h-5ZM45 0h6v1h-6ZM45 1h1v1h-1ZM51 1h1v1h-1ZM45 2h1v1h-1ZM51 2h1v1h-1ZM45 3h6v1h-6ZM45 4h1v1h-1ZM49 4h1v1h-1ZM45 5h1v1h-1ZM50 5h1v1h-1ZM45 6h1v1h-1ZM51 6h1v1h-1ZM55 0h5v1h-5ZM54 1h1v1h-1ZM60 1h1v1h-1ZM54 2h1v1h-1ZM60 2h1v1h-1ZM54 3h7v1h-7ZM54 4h1v1h-1ZM60 4h1v1h-1ZM54 5h1v1h-1ZM60 5h1v1h-1ZM54 6h1v1h-1ZM60 6h1v1h-1ZM63 0h5v1h-5ZM63 1h1v1h-1ZM68 1h1v1h-1ZM63 2h1v1h-1ZM69 2h1v1h-1ZM63 3h1v1h-1ZM69 3h1v1h-1ZM63 4h1v1h-1ZM69 4h1v1h-1ZM63 5h1v1h-1ZM68 5h1v1h-1ZM63 6h5v1h-5Z"/>
+        </svg>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#programme">Programme</a>
+        <a href="#photos">Photo Call</a>
+        <a href="#film">Film Selection</a>
+        <a href="#portal">922OS</a>
+        <a href="#pass">Grad Pass</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="motion-toggle-header" type="button" class="btn-paren header-desktop-only" data-motion-toggle aria-pressed="false">(Motion: on)</button>
+        <button id="menu-open-btn" type="button" class="btn-paren" aria-controls="menu-overlay" aria-expanded="false">(Menu)</button>
+        <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary header-desktop-only" style="padding: 8px 14px; font-size: 0.875rem;">922OS ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Menu Overlay (Pure Monochrome Black) -->
+  <div id="menu-overlay" class="menu-overlay" role="dialog" aria-modal="true" aria-label="Site menu" aria-hidden="true">
+    <div class="menu-overlay-top">
+      <span>(Menu)</span>
+      <button id="menu-close-btn" type="button" class="btn-paren">(Close)</button>
+    </div>
+
+    <nav class="menu-overlay-nav" aria-label="Full screen navigation">
+      <a href="#programme" data-overlay-link>活動時程 <small>Programme</small></a>
+      <a href="#photos" data-overlay-link>畢冊照片徵集 <small>Photo Call</small></a>
+      <a href="#film" data-overlay-link>畢業影片剪輯徵選 <small>Film Selection</small></a>
+      <a href="#portal" data-overlay-link>畢業專屬網站 <small>922OS</small></a>
+      <a href="#pass" data-overlay-link>畢業紀念證 <small>Grad Pass</small></a>
+    </nav>
+
+    <div class="menu-overlay-bottom">
+      <button id="motion-toggle-overlay" type="button" class="btn-paren" data-motion-toggle aria-pressed="false">(Motion: on)</button>
+      <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="menu-overlay-cta" data-overlay-link>前往 922OS 專屬網站 ↗</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta-bar tabular">
+          <span>(922 Graduation Event · 12/30 截止)</span>
+          <span>(畢冊照片徵集 · 影片剪輯徵選 · 922OS)</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">把這三年的日常，壓縮進同一張光柵。</h1>
+            <p class="hero-copy">
+              歡迎來到 922 畢業系列活動主頁。在正式離開校園之前，我們一起完成三件事：依座號命名並上傳畢冊底片至 Google Drive、參加畢業影片剪輯徵選，並在專屬網站 922OS 留下所有紀錄。
+            </p>
+            <div class="hero-ctas">
+              <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">開啟 922OS 專屬網站 ↗</a>
+              <a href="#photos" class="btn-secondary">投稿畢冊照片</a>
+              <a href="#programme" class="btn-paren">(Programme ↓)</a>
+            </div>
+          </div>
+
+          <div class="raster-frame">
+            <div class="raster-canvas-wrap">
+              <canvas id="hero-canvas" aria-label="Interactive monochrome 12fps pixel raster simulation"></canvas>
+            </div>
+            <div class="raster-controls">
+              <div class="raster-modes" role="group" aria-label="Raster mode">
+                <button type="button" class="chip-btn is-active" data-raster-mode="dither">Dither</button>
+                <button type="button" class="chip-btn" data-raster-mode="grid">Scanline</button>
+                <button type="button" class="chip-btn" data-raster-mode="pulse">Pulse</button>
+              </div>
+              <div class="raster-actions">
+                <span class="tabular" id="hero-fps-label">(12 fps)</span>
+                <button id="canvas-step-btn" type="button" class="btn-paren">(Step)</button>
+                <button id="canvas-clear-btn" type="button" class="btn-paren">(Clear)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-days-strip" aria-label="Graduation event phases">
+          <button type="button" class="hero-day-cell" data-jump-day="10">
+            <strong class="tabular">10 Thu — 畢冊照片徵集</strong>
+            <span class="hero-day-label">Photo Call</span>
+          </button>
+          <button type="button" class="hero-day-cell" data-jump-day="11">
+            <strong class="tabular">11 Fri — 畢業影片剪輯徵選</strong>
+            <span class="hero-day-label">Film Selection</span>
+          </button>
+          <button type="button" class="hero-day-cell" data-jump-day="12">
+            <strong class="tabular">12 Sat — 畢業典禮 &amp; 922OS</strong>
+            <span class="hero-day-label">Ceremony</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programme / Schedule -->
+    <section id="programme" class="section-block">
+      <div class="container">
+        <div class="schedule-header">
+          <span class="eyebrow">(Programme)</span>
+          <h2 class="section-title">週四收齊底片，週五剪輯首映，週六正式畢業。</h2>
+        </div>
+
+        <div class="filter-toolbar" aria-label="Programme filters">
+          <div class="filter-group" role="group" aria-label="Filter by day">
+            <button id="day-filter-all" type="button" class="filter-btn is-active" data-day-filter="all">All days</button>
+            <button id="day-filter-10" type="button" class="filter-btn tabular" data-day-filter="10">10 Thu</button>
+            <button id="day-filter-11" type="button" class="filter-btn tabular" data-day-filter="11">11 Fri</button>
+            <button id="day-filter-12" type="button" class="filter-btn tabular" data-day-filter="12">12 Sat</button>
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter by track">
+            <button id="track-filter-all" type="button" class="filter-btn is-active" data-track="all">All</button>
+            <button type="button" class="filter-btn" data-track="Photo">Photo</button>
+            <button type="button" class="filter-btn" data-track="Film">Film</button>
+            <button type="button" class="filter-btn" data-track="922OS">922OS</button>
+            <button type="button" class="filter-btn" data-track="Ceremony">Ceremony</button>
+          </div>
+
+          <button id="saved-only-btn" type="button" class="btn-paren tabular" aria-pressed="false">(Saved: 0)</button>
+        </div>
+
+        <div id="schedule-container" class="schedule-days"></div>
+      </div>
+    </section>
+
+    <!-- 畢冊照片徵集頁面 / 區塊 -->
+    <section id="photos" class="section-block">
+      <div class="container">
+        <span class="eyebrow">(Yearbook Photo Call · Google Drive)</span>
+        <h2 class="section-title">畢冊照片徵集：把沒拍好的也留著。</h2>
+
+        <div class="split-grid">
+          <div>
+            <div class="specs-grid">
+              <article class="spec-cell">
+                <span class="track-tag track-solid">01 · Daily</span>
+                <h3>校園日常與教室角落</h3>
+                <p>午休趴睡、黑板塗鴉、下課走廊與沒擦乾淨的粉筆灰。不限器材，手機原圖即可。</p>
+              </article>
+              <article class="spec-cell">
+                <span class="track-tag track-outline">02 · Group</span>
+                <h3>班級與分組團體合照</h3>
+                <p>運動會、校外教學、晚自習或段考結束後的合照，請附上拍攝時間與在場名單。</p>
+              </article>
+              <article class="spec-cell">
+                <span class="track-tag track-outline">03 · Club</span>
+                <h3>社團活動與成發後台</h3>
+                <p>器材搬運、彩排走位、比賽瞬間與流汗的後台紀錄，建議橫式高解析度原檔。</p>
+              </article>
+              <article class="spec-cell">
+                <span class="track-tag track-solid">04 · Mentor</span>
+                <h3>師長特寫與經典板書</h3>
+                <p>老師的背影、金句板書、批改考卷的瞬間，統一收錄於畢冊《教職員誌》單元。</p>
+              </article>
+            </div>
+
+            <div style="margin-top: 20px; padding: 16px; border: 1px solid var(--rule); background: var(--tint); font-size: 0.875rem;">
+              <strong class="tabular">檔名規範 Naming：</strong>系統會自動將上傳檔案依座號重新命名為 <code style="font-family:var(--font-mono);">922_&lt;座號&gt;_&lt;分類&gt;_&lt;序號&gt;</code>，再上傳至班級 Google Drive 資料夾。
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-box-head">
+              <h3>標註座號並上傳至 Google Drive</h3>
+              <span class="tabular" id="photo-count-label">(已登錄 0 筆)</span>
+            </div>
+
+            <form id="photo-submit-form" style="display: flex; flex-direction: column; gap: 14px;">
+              <div class="field-row">
+                <label class="field-label">
+                  座號 Seat No.（必填，用於檔名）
+                  <input id="photo-seat" type="number" min="1" max="60" class="text-input tabular" required placeholder="例如：14" />
+                </label>
+                <label class="field-label">
+                  徵集分類
+                  <select id="photo-category" class="select-input">
+                    <option value="Daily">01 · 校園日常 Daily</option>
+                    <option value="Group">02 · 團體合照 Group</option>
+                    <option value="Club">03 · 社團後台 Club</option>
+                    <option value="Mentor">04 · 師長特寫 Mentor</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="field-label">
+                照片簡述與拍攝日期
+                <input id="photo-caption" type="text" class="text-input" required placeholder="例如：2026.11 校慶大隊接力前 5 分鐘" />
+              </label>
+
+              <div id="photo-dropzone" class="file-drop">
+                <div style="font-weight: 700;">拖曳多個照片或資料夾到此處（與 Google Drive 相同選取方式）</div>
+                <div class="drive-picker-bar">
+                  <button id="photo-pick-files-btn" type="button" class="drive-picker-btn">+ 新增檔案（可複選）</button>
+                  <button id="photo-pick-folder-btn" type="button" class="drive-picker-btn">+ 選擇資料夾</button>
+                  <button id="photo-clear-queue-btn" type="button" class="btn-paren" style="font-size: 0.8125rem;">(清空佇列)</button>
+                </div>
+                <input id="photo-file-input" type="file" accept="image/*" multiple class="sr-only" />
+                <input id="photo-folder-input" type="file" webkitdirectory multiple class="sr-only" />
+
+                <label style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.8125rem; cursor: pointer;">
+                  <input id="photo-compress-toggle" type="checkbox" checked />
+                  <span>極速壓縮上傳（長邊 ≤ 2800px，縮減約 80% 體積並啟用 3 路並行加速）</span>
+                </label>
+
+                <div id="photo-progress-wrap" class="upload-progress-wrap">
+                  <div class="upload-progress-track"><div id="photo-progress-fill" class="upload-progress-fill"></div></div>
+                </div>
+
+                <ul id="photo-rename-list" class="rename-preview-list" aria-live="polite"></ul>
+                <div id="photo-contact-sheet" class="contact-sheet" aria-live="polite"></div>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <span id="photo-receipt" class="tabular" style="font-size: 0.8125rem; color: var(--muted);"></span>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                  <button id="photo-download-renamed-btn" type="button" class="btn-secondary" style="padding: 10px 14px; font-size: 0.875rem;">下載改名檔案</button>
+                  <button type="submit" class="btn-primary">登錄並上傳 Google Drive ↗</button>
+                </div>
+              </div>
+            </form>
+
+            <div id="photo-submissions-log" class="submission-log"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畢業影片剪輯徵選活動 -->
+    <section id="film" class="section-block">
+      <div class="container">
+        <span class="eyebrow">(Graduation Film Selection)</span>
+        <h2 class="section-title">畢業影片剪輯徵選：剪出屬於 922 的三分鐘。</h2>
+
+        <div class="split-grid">
+          <div>
+            <div class="panel-box" style="margin-bottom: 24px;">
+              <div class="panel-box-head">
+                <h3>徵選組別與剪輯規範</h3>
+                <span class="tabular">(MP4 / MOV · 1080p+)</span>
+              </div>
+              <p style="margin: 0; font-size: 0.9375rem; color: var(--muted);">
+                只要你有素材、有節奏感，歡迎單人或組隊報名。影片檔案同樣須標上代表座號（如 <code style="font-family:var(--font-mono);">922_14_Film_MainCut.mp4</code>）並上傳至 Google Drive，入選作品將於首映會播映並收錄於 <strong>922OS</strong>。
+              </p>
+              <div class="specs-grid">
+                <div class="spec-cell">
+                  <span class="track-tag track-solid">Main Cut</span>
+                  <h3>年度回顧主片</h3>
+                  <p>片長 2:30–4:00 · 涵蓋三年重要時刻與畢業感言收尾。</p>
+                </div>
+                <div class="spec-cell">
+                  <span class="track-tag track-outline">Outtakes</span>
+                  <h3>幽默短剪 / NG 集</h3>
+                  <p>片長 0:45–1:30 · 快節奏迷因、笑場花絮與教室日常。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-box">
+              <div class="panel-box-head">
+                <h3>報名影片剪輯徵選</h3>
+                <span class="tabular">(Google Drive Upload)</span>
+              </div>
+              <form id="film-submit-form" style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="field-row">
+                  <label class="field-label">
+                    代表座號 Seat No.
+                    <input id="film-seat" type="number" min="1" max="60" class="text-input tabular" required placeholder="例如：14" />
+                  </label>
+                  <label class="field-label">
+                    參賽組別
+                    <select id="film-category" class="select-input">
+                      <option value="MainCut">年度回顧主片 Main Cut</option>
+                      <option value="Outtakes">幽默短剪 Outtakes</option>
+                      <option value="MiniDoc">班級微紀錄 Mini Doc</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="field-row">
+                  <label class="field-label">
+                    作品名稱
+                    <input id="film-title" type="text" class="text-input" required placeholder="例如：下課鐘響前的 180 秒" />
+                  </label>
+                  <label class="field-label">
+                    片長 (MM:SS)
+                    <input id="film-duration" type="text" class="text-input tabular" required value="03:00" maxlength="8" />
+                  </label>
+                </div>
+                <div id="film-filename-preview" style="padding: 10px 12px; border: 1px solid var(--rule-soft); background: var(--tint); font-family: var(--font-mono); font-size: 0.75rem;">
+                  目標檔名：922_XX_Film_MainCut.mp4
+                </div>
+                <div style="display: flex; justify-content: flex-end;">
+                  <button type="submit" class="btn-primary">加入徵選片單</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-box-head">
+              <h3>徵選片單與線上投票</h3>
+              <span class="tabular" id="film-total-votes">(總票數: 0)</span>
+            </div>
+            <div id="film-queue-list" class="film-queue"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畢業專屬網站 922OS -->
+    <section id="portal" class="section-block">
+      <div class="container">
+        <span class="eyebrow">(922OS · Official Graduation Portal)</span>
+        <h2 class="section-title">922 畢業專屬網站，所有回憶的桌面系統。</h2>
+
+        <div class="portal-card">
+          <div class="portal-info">
+            <div>
+              <p style="margin: 0 0 14px 0; font-size: 1.0625rem; font-weight: 700;">
+                不只是靜態相簿，而是一套為 922 班級打造的線上作業系統。
+              </p>
+              <p style="margin: 0 0 18px 0; color: var(--muted); font-size: 0.9375rem;">
+                所有透過本頁徵集並上傳至 Google Drive 的畢冊照片、剪輯短片與畢業留言，最終都會同步部署到 <strong>922OS</strong> 專屬網站，讓大家畢業多年後依然能打開視窗、看見當時的畫面。
+              </p>
+              <ul style="margin: 0; padding-left: 18px; font-size: 0.9375rem; display: flex; flex-direction: column; gap: 8px;">
+                <li><strong>Photo Archive：</strong>依座號與分類整理之畢冊照片總庫</li>
+                <li><strong>Cinema Player：</strong>922 畢業剪輯徵選入圍與得獎作品播映</li>
+                <li><strong>Class Directory：</strong>同學聯絡簿與畢業留言視窗</li>
+              </ul>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;">
+              <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary">前往 822os.vercel.app ↗</a>
+              <span class="tabular" style="font-size: 0.875rem; color: var(--muted);">https://822os.vercel.app/</span>
+            </div>
+          </div>
+
+          <div class="portal-preview">
+            <div class="os-window">
+              <div class="os-titlebar">
+                <span>922OS // SYSTEM v2.7</span>
+                <span>[ _ ] [ □ ] [ × ]</span>
+              </div>
+              <div class="os-body">
+                <div class="os-module">
+                  <strong>01 / Yearbook.app</strong>
+                  <span>畢冊照片總庫 · Google Drive 同步</span>
+                </div>
+                <div class="os-module">
+                  <strong>02 / Premiere.mov</strong>
+                  <span>畢業剪輯徵選首映播放器</span>
+                </div>
+                <div class="os-module">
+                  <strong>03 / Yearbook_Notes</strong>
+                  <span>同學錄與師長手寫留言</span>
+                </div>
+                <div class="os-module">
+                  <strong>04 / Timeline.log</strong>
+                  <span>三年大事記與活動倒數</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 0.8125rem;">
+              <span>STATUS: ONLINE</span>
+              <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">LAUNCH 922OS ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 畢業紀念證工作坊 -->
+    <section id="pass" class="section-block">
+      <div class="container">
+        <span class="eyebrow">(Graduation Credential)</span>
+        <h2 class="section-title">列印你的 922 畢業紀念通行證。</h2>
+
+        <div class="badge-studio-grid">
+          <form class="panel-box" id="badge-form" onsubmit="return false;">
+            <div class="field-row">
+              <label class="field-label">
+                姓名 Name
+                <input id="badge-name" type="text" class="text-input" value="922 畢業生" maxlength="28" />
+              </label>
+              <label class="field-label">
+                班級 / 座號 Class &amp; Seat
+                <input id="badge-handle" type="text" class="text-input" value="CLASS 922 · #01" maxlength="30" />
+              </label>
+            </div>
+
+            <div class="field-row">
+              <label class="field-label">
+                活動身分 Role
+                <select id="badge-role" class="select-input">
+                  <option value="Graduate">Graduate 畢業生</option>
+                  <option value="Photo Team">Photo Team 畢冊攝影</option>
+                  <option value="Film Editor">Film Editor 影片剪輯</option>
+                  <option value="Mentor">Mentor 師長貴賓</option>
+                </select>
+              </label>
+
+              <label class="field-label">
+                黑白光柵紋樣 Pattern
+                <select id="badge-pattern" class="select-input">
+                  <option value="Bayer 4x4">Bayer 4×4 Dither</option>
+                  <option value="Automata">Automata 細胞矩陣</option>
+                  <option value="Pixel Mosaic">Pixel Mosaic 雜訊塊</option>
+                  <option value="Signal Bars">Signal Bars 音訊柱</option>
+                </select>
+              </label>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-top: 6px;">
+              <button id="badge-download-btn" type="button" class="btn-primary">下載黑白紀念證 PNG</button>
+              <button id="badge-randomize-btn" type="button" class="btn-paren">(Randomize)</button>
+              <button id="badge-copy-serial-btn" type="button" class="btn-paren tabular">(Copy serial: 922-4091)</button>
+            </div>
+          </form>
+
+          <div class="badge-preview-box">
+            <canvas id="badge-canvas" width="720" height="1000" aria-label="Monochrome graduation credential preview"></canvas>
+            <div class="tabular" style="font-size: 0.8125rem; color: var(--muted);">720 × 1000 px · Monochrome Print Ready</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <svg class="wordmark-svg" viewBox="0 0 70 7" shape-rendering="crispEdges" role="img" aria-label="922/GRAD">
+            <path d="M1 0h5v1h-5ZM0 1h1v1h-1ZM6 1h1v1h-1ZM0 2h1v1h-1ZM6 2h1v1h-1ZM1 3h6v1h-6ZM6 4h1v1h-1ZM5 5h1v1h-1ZM1 6h4v1h-4ZM10 0h5v1h-5ZM9 1h1v1h-1ZM15 1h1v1h-1ZM15 2h1v1h-1ZM11 3h4v1h-4ZM10 4h1v1h-1ZM9 5h1v1h-1ZM9 6h7v1h-7ZM19 0h5v1h-5ZM18 1h1v1h-1ZM24 1h1v1h-1ZM24 2h1v1h-1ZM20 3h4v1h-4ZM19 4h1v1h-1ZM18 5h1v1h-1ZM18 6h7v1h-7ZM33 0h1v1h-1ZM32 1h1v1h-1ZM31 2h1v1h-1ZM30 3h1v1h-1ZM29 4h1v1h-1ZM28 5h1v1h-1ZM27 6h1v1h-1ZM37 0h5v1h-5ZM36 1h1v1h-1ZM42 1h1v1h-1ZM36 2h1v1h-1ZM36 3h1v1h-1ZM39 3h4v1h-4ZM36 4h1v1h-1ZM42 4h1v1h-1ZM36 5h1v1h-1ZM42 5h1v1h-1ZM37 6h5v1h-5ZM45 0h6v1h-6ZM45 1h1v1h-1ZM51 1h1v1h-1ZM45 2h1v1h-1ZM51 2h1v1h-1ZM45 3h6v1h-6ZM45 4h1v1h-1ZM49 4h1v1h-1ZM45 5h1v1h-1ZM50 5h1v1h-1ZM45 6h1v1h-1ZM51 6h1v1h-1ZM55 0h5v1h-5ZM54 1h1v1h-1ZM60 1h1v1h-1ZM54 2h1v1h-1ZM60 2h1v1h-1ZM54 3h7v1h-7ZM54 4h1v1h-1ZM60 4h1v1h-1ZM54 5h1v1h-1ZM60 5h1v1h-1ZM54 6h1v1h-1ZM60 6h1v1h-1ZM63 0h5v1h-5ZM63 1h1v1h-1ZM68 1h1v1h-1ZM63 2h1v1h-1ZM69 2h1v1h-1ZM63 3h1v1h-1ZM69 3h1v1h-1ZM63 4h1v1h-1ZM69 4h1v1h-1ZM63 5h1v1h-1ZM68 5h1v1h-1ZM63 6h5v1h-5Z"/>
+          </svg>
+          <p style="margin: 12px 0 0 0; color: var(--muted);">922 畢業籌備委員會 · 專屬網站：<a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline; color: var(--ink);">822os.vercel.app</a></p>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-paren">(922OS ↗)</a>
+          <button id="motion-toggle-footer" type="button" class="btn-paren" data-motion-toggle aria-pressed="false">(Motion: on)</button>
+          <a href="#top" class="btn-paren">(Top)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a id="floating-top" href="#top" class="floating-top" aria-label="Back to top">(Top)</a>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Google Apps Script Web App URL（免登入直接上傳 Google Drive）
+      var GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzkmJI26FsISoi7Vec7d9573NM77H-pDf2x3Q_72A5bUdU6YSfpi3voIW4AfOrBhOyo/exec';
+      var GDRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1GsG3Q6JpJxcvgEoXCiqNafz2mLF1bhn5';
+
+      var WORDMARK_GLYPHS = {
+        '9': ['.#####.', '#.....#', '#.....#', '.######', '......#', '.....#.', '.####..'],
+        '2': ['.#####.', '#.....#', '......#', '..####.', '.#.....', '#......', '#######'],
+        '/': ['......#', '.....#.', '....#..', '...#...', '..#....', '.#.....', '#......'],
+        G: ['.#####.', '#.....#', '#......', '#..####', '#.....#', '#.....#', '.#####.'],
+        R: ['######.', '#.....#', '#.....#', '######.', '#...#..', '#....#.', '#.....#'],
+        A: ['.#####.', '#.....#', '#.....#', '#######', '#.....#', '#.....#', '#.....#'],
+        D: ['#####..', '#....#.', '#.....#', '#.....#', '#.....#', '#....#.', '#####..']
+      };
+
+      var NUM_PATHS = {
+        '10': 'M2 0h2v1h-2ZM1 1h3v1h-3ZM0 2h4v1h-4ZM2 3h2v1h-2ZM2 4h2v1h-2ZM2 5h2v1h-2ZM0 6h6v1h-6ZM9 0h4v1h-4ZM8 1h2v1h-2ZM12 1h2v1h-2ZM8 2h2v1h-2ZM12 2h2v1h-2ZM8 3h2v1h-2ZM12 3h2v1h-2ZM8 4h2v1h-2ZM12 4h2v1h-2ZM8 5h2v1h-2ZM12 5h2v1h-2ZM9 6h4v1h-4Z',
+        '11': 'M2 0h2v1h-2ZM1 1h3v1h-3ZM0 2h4v1h-4ZM2 3h2v1h-2ZM2 4h2v1h-2ZM2 5h2v1h-2ZM0 6h6v1h-6ZM10 0h2v1h-2ZM9 1h3v1h-3ZM8 2h4v1h-4ZM10 3h2v1h-2ZM10 4h2v1h-2ZM10 5h2v1h-2ZM8 6h6v1h-6Z',
+        '12': 'M2 0h2v1h-2ZM1 1h3v1h-3ZM0 2h4v1h-4ZM2 3h2v1h-2ZM2 4h2v1h-2ZM2 5h2v1h-2ZM0 6h6v1h-6ZM9 0h4v1h-4ZM8 1h2v1h-2ZM12 1h2v1h-2ZM12 2h2v1h-2ZM10 3h3v1h-3ZM9 4h1v1h-1ZM8 5h2v1h-2ZM8 6h6v1h-6Z'
+      };
+
+      var DAYS = [
+        { day: '10', title: 'Thursday — 畢冊照片徵集與底片整理', doors: '收件截止 23.59' },
+        { day: '11', title: 'Friday — 畢業影片剪輯徵選與首映', doors: '入場 18.00' },
+        { day: '12', title: 'Saturday — 922 畢業典禮與專屬網站上線', doors: '報到 09.00' }
+      ];
+
+      var SESSIONS = [
+        {
+          id: 's01', day: '10', time: '09.00–12.00',
+          title: '畢冊底片與高畫質原圖最後收件',
+          lead: '畢冊編輯組', track: 'Photo', room: '922 教室 / Google Drive',
+          abstract: '彙整「校園日常」「團體合照」「社團後台」「師長特寫」四大分類投稿，檔名統一依座號命名並上傳至 Google Drive。'
+        },
+        {
+          id: 's02', day: '10', time: '13.30–16.00',
+          title: '聯絡表校對與版面文字確認',
+          lead: '畢籌會攝影組', track: 'Photo', room: '視聽教室 B',
+          abstract: '公開張貼黑白聯絡表（Contact Sheet），確認每位同學入選照片、座號標註與給彼此的一句話。'
+        },
+        {
+          id: 's03', day: '10', time: '16.30–18.30',
+          title: '922OS 專屬網站素材封裝測試',
+          lead: '網站開發組', track: '922OS', room: '電腦教室',
+          abstract: '將 Google Drive 校對完成的相簿圖檔建立索引，同步部署至 922OS 專屬網站。'
+        },
+        {
+          id: 's04', day: '11', time: '14.00–16.30',
+          title: '畢業影片剪輯徵選：初審與技術檢查',
+          lead: '畢籌會剪輯組', track: 'Film', room: '視聽教室 A',
+          abstract: '測試所有入圍短片之音軌音量、字幕安全框與投影比例，確保晚間首映零失誤。'
+        },
+        {
+          id: 's05', day: '11', time: '18.30–20.30',
+          title: '922 畢業影展首映與現場票選',
+          lead: '全體參賽團隊', track: 'Film', room: '活動中心大廳',
+          abstract: '依序播映年度回顧主片與幽默短剪入圍作品，現場開放全班投票選出最佳剪輯獎。'
+        },
+        {
+          id: 's06', day: '12', time: '09.30–11.30',
+          title: '922 畢業典禮與紀念證發放',
+          lead: '班級導師與畢籌會', track: 'Ceremony', room: '大禮堂',
+          abstract: '頒發畢業證書、最佳剪輯獎與畢冊紀念冊，並現場啟用專屬數位紀念通行證。'
+        },
+        {
+          id: 's07', day: '12', time: '13.00–15.00',
+          title: '922OS 正式版發布與畢業茶會',
+          lead: '922 全體同學', track: '922OS', room: '中庭 / 線上同步',
+          abstract: '922OS 專屬網站正式公開開放瀏覽，共同回顧三年相片牆與留言板。'
+        }
+      ];
+
+      var memoryStore = { saved: [], voted: [] };
+      function readStore(key) {
+        try {
+          var raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return memoryStore[key] || [];
+        }
+      }
+      function writeStore(key, val) {
+        memoryStore[key] = val;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      var state = {
+        motion: true,
+        dayFilter: 'all',
+        trackFilter: 'all',
+        savedOnly: false,
+        expandedSessionId: null,
+        savedIds: readStore('grad922_saved'),
+        votedFilmIds: readStore('grad922_voted'),
+        photos: [],
+        selectedPhotoFiles: [],
+        films: [],
+        heroMode: 'dither',
+        badge: {
+          name: '922 畢業生',
+          handle: 'CLASS 922 · #01',
+          role: 'Graduate',
+          pattern: 'Bayer 4x4',
+          seed: 4091
+        }
+      };
+
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        state.motion = false;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function padSeat(val) {
+        var n = parseInt(val, 10);
+        if (isNaN(n) || n < 1) return 'XX';
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      // 1. Global Motion Toggle
+      function applyMotionState() {
+        document.documentElement.setAttribute('data-motion', state.motion ? 'on' : 'off');
+        var label = state.motion ? '(Motion: on)' : '(Motion: off)';
+        document.querySelectorAll('[data-motion-toggle]').forEach(function (btn) {
+          btn.textContent = label;
+          btn.setAttribute('aria-pressed', state.motion ? 'false' : 'true');
+        });
+        var fpsEl = document.getElementById('hero-fps-label');
+        if (fpsEl) fpsEl.textContent = state.motion ? '(12 fps)' : '(Paused)';
+      }
+
+      document.querySelectorAll('[data-motion-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.motion = !state.motion;
+          applyMotionState();
+        });
+      });
+
+      // 2. Sticky Header & Floating (Top)
+      var siteHeader = document.getElementById('site-header');
+      var floatingTop = document.getElementById('floating-top');
+      function handleScroll() {
+        var y = window.scrollY || window.pageYOffset || 0;
+        siteHeader.classList.toggle('is-scrolled', y > 8);
+        floatingTop.classList.toggle('is-visible', y > 320);
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // 3. Full-Screen Menu Overlay
+      var menuOverlay = document.getElementById('menu-overlay');
+      var menuOpenBtn = document.getElementById('menu-open-btn');
+      var menuCloseBtn = document.getElementById('menu-close-btn');
+      var lastFocusBeforeMenu = null;
+
+      function openMenu() {
+        lastFocusBeforeMenu = document.activeElement;
+        menuOverlay.classList.add('is-open');
+        menuOverlay.setAttribute('aria-hidden', 'false');
+        menuOpenBtn.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('overlay-open');
+        menuCloseBtn.focus();
+      }
+
+      function closeMenu(restoreFocus) {
+        menuOverlay.classList.remove('is-open');
+        menuOverlay.setAttribute('aria-hidden', 'true');
+        menuOpenBtn.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('overlay-open');
+        if (restoreFocus && lastFocusBeforeMenu && typeof lastFocusBeforeMenu.focus === 'function') {
+          lastFocusBeforeMenu.focus();
+        }
+      }
+
+      menuOpenBtn.addEventListener('click', openMenu);
+      menuCloseBtn.addEventListener('click', function () { closeMenu(true); });
+      document.querySelectorAll('[data-overlay-link]').forEach(function (link) {
+        link.addEventListener('click', function () { closeMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menuOverlay.classList.contains('is-open')) {
+          closeMenu(true);
+        }
+      });
+
+      // 4. Interactive 12fps Pure Monochrome Hero Canvas
+      var heroCanvas = document.getElementById('hero-canvas');
+      var heroCtx = heroCanvas.getContext('2d');
+      var BAYER_4X4 = [
+        [0, 8, 2, 10],
+        [12, 4, 14, 6],
+        [3, 11, 1, 9],
+        [15, 7, 13, 5]
+      ];
+      var heroGridW = 48;
+      var heroGridH = 30;
+      var heroTick = 0;
+      var heroRipples = [];
+      var lastHeroTime = 0;
+
+      function sizeHeroCanvas() {
+        var rect = heroCanvas.parentElement.getBoundingClientRect();
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = Math.max(320, Math.round(rect.width));
+        var h = Math.max(200, Math.round(rect.height));
+        heroCanvas.width = Math.round(w * dpr);
+        heroCanvas.height = Math.round(h * dpr);
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawHeroFrame();
+      }
+
+      function drawHeroFrame() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var w = heroCanvas.width / dpr;
+        var h = heroCanvas.height / dpr;
+        var cellW = w / heroGridW;
+        var cellH = h / heroGridH;
+        var t = heroTick * 0.16;
+
+        heroCtx.fillStyle = '#ffffff';
+        heroCtx.fillRect(0, 0, w, h);
+
+        for (var r = heroRipples.length - 1; r >= 0; r--) {
+          heroRipples[r].age += 1;
+          if (heroRipples[r].age > 26) heroRipples.splice(r, 1);
+        }
+
+        for (var y = 0; y < heroGridH; y++) {
+          for (var x = 0; x < heroGridW; x++) {
+            var color = null;
+            var nx = x / heroGridW;
+            var ny = y / heroGridH;
+
+            var rippleHit = false;
+            for (var ri = 0; ri < heroRipples.length; ri++) {
+              var rp = heroRipples[ri];
+              var dist = Math.hypot(x - rp.x, y - rp.y);
+              if (Math.abs(dist - rp.age * 0.85) < 1.6) {
+                rippleHit = true;
+                break;
+              }
+            }
+
+            if (rippleHit) {
+              color = '#0a0a0a';
+            } else if (state.heroMode === 'dither') {
+              var wave = 0.5 + 0.4 * Math.sin(nx * 5.2 + t) * Math.cos(ny * 4.0 - t * 0.7);
+              var th = (BAYER_4X4[y & 3][x & 3] + 0.5) / 16;
+              if (wave > th + 0.16) color = '#0a0a0a';
+              else if (wave > th + 0.02) color = '#9a9a9a';
+            } else if (state.heroMode === 'grid') {
+              var band = Math.sin(ny * 10 - t * 1.4) + Math.cos(nx * 4 + t * 0.5);
+              if (band > 0.75) color = '#0a0a0a';
+              else if (band > 0.2 && ((x + y) & 1) === 0) color = '#767676';
+            } else {
+              var cx = heroGridW / 2 + Math.sin(t * 0.8) * 8;
+              var cy = heroGridH / 2 + Math.cos(t * 0.6) * 5;
+              var d = Math.hypot(x - cx, y - cy);
+              var ringStep = Math.floor(d - heroTick * 0.45);
+              if (ringStep % 5 === 0) color = '#0a0a0a';
+              else if (ringStep % 5 === 2 && ((x + y) & 1) === 0) color = '#a5a5a5';
+            }
+
+            if (color) {
+              heroCtx.fillStyle = color;
+              heroCtx.fillRect(Math.floor(x * cellW), Math.floor(y * cellH), Math.ceil(cellW), Math.ceil(cellH));
+            }
+          }
+        }
+      }
+
+      function heroLoop(ts) {
+        if (state.motion && ts - lastHeroTime >= 83) {
+          lastHeroTime = ts;
+          heroTick += 1;
+          drawHeroFrame();
+        }
+        window.requestAnimationFrame(heroLoop);
+      }
+
+      function addHeroRipple(clientX, clientY) {
+        var rect = heroCanvas.getBoundingClientRect();
+        var gx = Math.floor(((clientX - rect.left) / rect.width) * heroGridW);
+        var gy = Math.floor(((clientY - rect.top) / rect.height) * heroGridH);
+        heroRipples.push({ x: gx, y: gy, age: 0 });
+        if (heroRipples.length > 16) heroRipples.shift();
+        if (!state.motion) drawHeroFrame();
+      }
+
+      var isPointerDown = false;
+      heroCanvas.addEventListener('pointerdown', function (e) {
+        isPointerDown = true;
+        addHeroRipple(e.clientX, e.clientY);
+      });
+      window.addEventListener('pointerup', function () { isPointerDown = false; });
+      heroCanvas.addEventListener('pointermove', function (e) {
+        if (isPointerDown || (e.pointerType === 'mouse' && heroTick % 2 === 0)) {
+          addHeroRipple(e.clientX, e.clientY);
+        }
+      });
+
+      document.querySelectorAll('[data-raster-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.heroMode = btn.getAttribute('data-raster-mode');
+          document.querySelectorAll('[data-raster-mode]').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          drawHeroFrame();
+        });
+      });
+
+      document.getElementById('canvas-step-btn').addEventListener('click', function () {
+        heroTick += 1;
+        drawHeroFrame();
+      });
+
+      document.getElementById('canvas-clear-btn').addEventListener('click', function () {
+        heroRipples = [];
+        drawHeroFrame();
+      });
+
+      window.addEventListener('resize', sizeHeroCanvas);
+      sizeHeroCanvas();
+      window.requestAnimationFrame(heroLoop);
+
+      document.querySelectorAll('[data-jump-day]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var day = btn.getAttribute('data-jump-day');
+          state.dayFilter = day;
+          state.savedOnly = false;
+          syncScheduleFilters();
+          renderSchedule();
+          var target = document.getElementById('day-block-' + day) || document.getElementById('programme');
+          target.scrollIntoView({ behavior: state.motion ? 'smooth' : 'auto' });
+        });
+      });
+
+      // 5. Programme / Schedule
+      function updateSavedCounter() {
+        var btn = document.getElementById('saved-only-btn');
+        btn.textContent = '(Saved: ' + state.savedIds.length + ')';
+        btn.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
+        btn.style.textDecoration = state.savedOnly ? 'underline' : 'none';
+      }
+
+      function toggleSaveSession(id) {
+        var idx = state.savedIds.indexOf(id);
+        if (idx === -1) state.savedIds.push(id);
+        else state.savedIds.splice(idx, 1);
+        writeStore('grad922_saved', state.savedIds);
+        updateSavedCounter();
+        renderSchedule();
+      }
+
+      function syncScheduleFilters() {
+        document.querySelectorAll('[data-day-filter]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-day-filter') === state.dayFilter);
+        });
+        document.querySelectorAll('[data-track]').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-track') === state.trackFilter);
+        });
+        updateSavedCounter();
+      }
+
+      function renderSchedule() {
+        var container = document.getElementById('schedule-container');
+        var html = '';
+        var total = 0;
+
+        DAYS.forEach(function (dayMeta) {
+          if (state.dayFilter !== 'all' && state.dayFilter !== dayMeta.day) return;
+
+          var matching = SESSIONS.filter(function (s) {
+            if (s.day !== dayMeta.day) return false;
+            if (state.trackFilter !== 'all' && s.track !== state.trackFilter) return false;
+            if (state.savedOnly && state.savedIds.indexOf(s.id) === -1) return false;
+            return true;
+          });
+
+          if (matching.length === 0) return;
+          total += matching.length;
+
+          html += '<div id="day-block-' + dayMeta.day + '" class="day-block">';
+          html += '<div class="day-block-head">';
+          html += '<svg class="day-numeral-svg" viewBox="0 0 14 7" shape-rendering="crispEdges" role="img" aria-label="June ' + dayMeta.day + '"><path d="' + NUM_PATHS[dayMeta.day] + '"/></svg>';
+          html += '<h3 class="day-heading">' + escapeHtml(dayMeta.title) + '</h3>';
+          html += '<p class="day-doors tabular">' + escapeHtml(dayMeta.doors) + '</p>';
+          html += '</div>';
+
+          html += '<div class="session-list">';
+          matching.forEach(function (s) {
+            var isExpanded = state.expandedSessionId === s.id;
+            var isSaved = state.savedIds.indexOf(s.id) !== -1;
+            var tagClass = (s.track === 'Photo' || s.track === '922OS') ? 'track-solid' : 'track-outline';
+
+            html += '<article id="session-' + s.id + '" class="session-row' + (isExpanded ? ' is-expanded' : '') + '">';
+            html += '<div class="session-trigger" role="button" tabindex="0" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" data-expand-session="' + s.id + '">';
+            html += '<div class="session-main-line">';
+            html += '<span class="session-time tabular">' + escapeHtml(s.time) + '</span>';
+            html += '<div>';
+            html += '<span class="session-title">' + escapeHtml(s.title) + '</span>';
+            html += '<div class="session-meta-line">';
+            html += '<span>' + escapeHtml(s.lead) + '</span>';
+            html += '<span class="track-tag ' + tagClass + '">' + escapeHtml(s.track) + '</span>';
+            html += '<span class="session-room-inline">' + escapeHtml(s.room) + '</span>';
+            html += '</div>';
+            html += '</div>';
+            html += '<div class="session-right-actions">';
+            html += '<button type="button" class="save-inline-btn' + (isSaved ? ' is-saved' : '') + '" data-save-session="' + s.id + '">' + (isSaved ? '(Saved ✓)' : '(+ Save)') + '</button>';
+            html += '</div>';
+            html += '</div>';
+            html += '</div>';
+
+            html += '<div class="session-detail">';
+            html += '<p class="session-abstract">' + escapeHtml(s.abstract) + '</p>';
+            html += '<div class="session-detail-links">';
+            html += '<span>地點：<strong>' + escapeHtml(s.room) + '</strong></span>';
+            if (s.track === 'Photo') html += '<a href="#photos" class="btn-paren">前往畢冊投稿 →</a>';
+            if (s.track === 'Film') html += '<a href="#film" class="btn-paren">前往影片徵選 →</a>';
+            if (s.track === '922OS') html += '<a href="https://822os.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-paren">開啟 822os.vercel.app ↗</a>';
+            html += '</div>';
+            html += '</div>';
+            html += '</article>';
+          });
+          html += '</div></div>';
+        });
+
+        if (total === 0) {
+          html = '<div class="empty-state">' +
+            '<span>目前沒有符合條件的活動項目。</span>' +
+            '<button id="reset-schedule-filters" type="button" class="btn-secondary">Reset filters</button>' +
+            '</div>';
+        }
+
+        container.innerHTML = html;
+
+        container.querySelectorAll('[data-expand-session]').forEach(function (el) {
+          function toggle() {
+            var id = el.getAttribute('data-expand-session');
+            state.expandedSessionId = state.expandedSessionId === id ? null : id;
+            renderSchedule();
+          }
+          el.addEventListener('click', function (e) {
+            if (e.target.closest('[data-save-session]')) return;
+            toggle();
+          });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              if (e.target.closest('[data-save-session]')) return;
+              e.preventDefault();
+              toggle();
+            }
+          });
+        });
+
+        container.querySelectorAll('[data-save-session]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            toggleSaveSession(btn.getAttribute('data-save-session'));
+          });
+        });
+
+        var resetBtn = document.getElementById('reset-schedule-filters');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            state.dayFilter = 'all';
+            state.trackFilter = 'all';
+            state.savedOnly = false;
+            syncScheduleFilters();
+            renderSchedule();
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-day-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.dayFilter = btn.getAttribute('data-day-filter');
+          syncScheduleFilters();
+          renderSchedule();
+        });
+      });
+
+      document.querySelectorAll('[data-track]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.trackFilter = btn.getAttribute('data-track');
+          syncScheduleFilters();
+          renderSchedule();
+        });
+      });
+
+      document.getElementById('saved-only-btn').addEventListener('click', function () {
+        state.savedOnly = !state.savedOnly;
+        syncScheduleFilters();
+        renderSchedule();
+      });
+
+      // 6. 畢冊照片徵集：Google Drive 式多檔/資料夾選取、智慧壓縮與 3 路並行上傳
+      function formatBytes(bytes) {
+        if (!bytes) return '0 KB';
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+
+      function buildRenamedPhotoFilename(file, index, forceJpg) {
+        var seat = padSeat(document.getElementById('photo-seat').value);
+        var cat = document.getElementById('photo-category').value || 'Daily';
+        var ext = 'jpg';
+        if (!forceJpg && file && file.name && file.name.indexOf('.') !== -1) {
+          ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+        }
+        var seq = index + 1 < 10 ? '0' + (index + 1) : String(index + 1);
+        return '922_' + seat + '_' + cat + '_' + seq + '.' + ext;
+      }
+
+      function renderPhotoRenameList() {
+        var ul = document.getElementById('photo-rename-list');
+        var compressOn = document.getElementById('photo-compress-toggle').checked;
+        if (state.selectedPhotoFiles.length === 0) {
+          var sampleName = buildRenamedPhotoFilename({ name: 'photo.jpg' }, 0, compressOn);
+          ul.innerHTML = '<li><span>範例檔名預覽</span><strong>' + escapeHtml(sampleName) + '</strong></li>';
+          return;
+        }
+        var html = '';
+        state.selectedPhotoFiles.forEach(function (item, idx) {
+          var isJpgConv = compressOn && item.file.size > 900 * 1024 && item.file.type !== 'image/gif';
+          var targetName = buildRenamedPhotoFilename(item.file, idx, isJpgConv);
+          html += '<li>' +
+            '<span>' + escapeHtml(item.file.name) + ' (' + formatBytes(item.file.size) + ') → <strong>' + escapeHtml(targetName) + '</strong></span>' +
+            '<span style="display:inline-flex; align-items:center; gap:8px;">' +
+            '<span>' + escapeHtml(item.status) + '</span>' +
+            (item.status === '待上傳' ? '<button type="button" class="queue-remove-btn" data-remove-photo="' + idx + '" aria-label="移除檔案">×</button>' : '') +
+            '</span>' +
+            '</li>';
+        });
+        ul.innerHTML = html;
+
+        ul.querySelectorAll('[data-remove-photo]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = parseInt(btn.getAttribute('data-remove-photo'), 10);
+            state.selectedPhotoFiles.splice(idx, 1);
+            renderPhotoQueueUI();
+          });
+        });
+      }
+
+      function renderPhotoContactSheet() {
+        var sheet = document.getElementById('photo-contact-sheet');
+        sheet.innerHTML = '';
+        state.selectedPhotoFiles.slice(0, 12).forEach(function (item) {
+          var box = document.createElement('div');
+          box.className = 'contact-thumb';
+          if (item.previewUrl) {
+            var img = document.createElement('img');
+            img.src = item.previewUrl;
+            img.alt = item.file.name;
+            box.appendChild(img);
+          } else {
+            box.textContent = item.file.name;
+          }
+          sheet.appendChild(box);
+        });
+      }
+
+      function renderPhotoQueueUI() {
+        renderPhotoRenameList();
+        renderPhotoContactSheet();
+      }
+
+      function appendPhotoFiles(fileList) {
+        var added = 0;
+        Array.prototype.slice.call(fileList || []).forEach(function (file) {
+          if (file.type && file.type.indexOf('image/') !== 0) return;
+          var exists = state.selectedPhotoFiles.some(function (x) {
+            return x.file.name === file.name && x.file.size === file.size;
+          });
+          if (exists) return;
+          var item = { file: file, status: '待上傳', previewUrl: '' };
+          if (state.selectedPhotoFiles.length < 12) {
+            item.previewUrl = URL.createObjectURL(file);
+          }
+          state.selectedPhotoFiles.push(item);
+          added += 1;
+        });
+        if (added > 0) {
+          document.getElementById('photo-receipt').textContent = '佇列共 ' + state.selectedPhotoFiles.length + ' 個檔案';
+        }
+        renderPhotoQueueUI();
+      }
+
+      function renderPhotoLog() {
+        var log = document.getElementById('photo-submissions-log');
+        document.getElementById('photo-count-label').textContent = '(已登錄 ' + state.photos.length + ' 筆)';
+        if (state.photos.length === 0) {
+          log.innerHTML = '<div class="empty-state" style="margin-top:8px;"><span>目前尚無投稿紀錄，歡迎成為第一位上傳的 922 同學。</span></div>';
+          return;
+        }
+        var html = '';
+        state.photos.slice(0, 6).forEach(function (item) {
+          html += '<div class="submission-item">' +
+            '<span><strong>922 #' + escapeHtml(item.seat) + '</strong> · ' + escapeHtml(item.caption) + ' <code style="font-family:var(--font-mono); font-size:0.75rem;">[' + escapeHtml(item.filename) + ']</code></span>' +
+            '<span class="track-tag track-outline">' + escapeHtml(item.category) + '</span>' +
+            '</div>';
+        });
+        log.innerHTML = html;
+      }
+
+      document.getElementById('photo-seat').addEventListener('input', renderPhotoRenameList);
+      document.getElementById('photo-category').addEventListener('change', renderPhotoRenameList);
+      document.getElementById('photo-compress-toggle').addEventListener('change', renderPhotoRenameList);
+
+      var photoFileInput = document.getElementById('photo-file-input');
+      var photoFolderInput = document.getElementById('photo-folder-input');
+      document.getElementById('photo-pick-files-btn').addEventListener('click', function () {
+        photoFileInput.value = '';
+        photoFileInput.click();
+      });
+      document.getElementById('photo-pick-folder-btn').addEventListener('click', function () {
+        photoFolderInput.value = '';
+        photoFolderInput.click();
+      });
+      document.getElementById('photo-clear-queue-btn').addEventListener('click', function () {
+        state.selectedPhotoFiles.forEach(function (it) {
+          if (it.previewUrl) URL.revokeObjectURL(it.previewUrl);
+        });
+        state.selectedPhotoFiles = [];
+        document.getElementById('photo-progress-wrap').classList.remove('is-active');
+        document.getElementById('photo-receipt').textContent = '';
+        renderPhotoQueueUI();
+      });
+
+      photoFileInput.addEventListener('change', function (e) { appendPhotoFiles(e.target.files); });
+      photoFolderInput.addEventListener('change', function (e) { appendPhotoFiles(e.target.files); });
+
+      var photoDropzone = document.getElementById('photo-dropzone');
+      ['dragenter', 'dragover'].forEach(function (evName) {
+        photoDropzone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          photoDropzone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (evName) {
+        photoDropzone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          photoDropzone.classList.remove('is-dragover');
+        });
+      });
+      photoDropzone.addEventListener('drop', function (e) {
+        if (e.dataTransfer && e.dataTransfer.files) {
+          appendPhotoFiles(e.dataTransfer.files);
+        }
+      });
+
+      document.getElementById('photo-download-renamed-btn').addEventListener('click', function () {
+        if (state.selectedPhotoFiles.length === 0) {
+          document.getElementById('photo-receipt').textContent = '請先選擇要改名的照片檔案';
+          return;
+        }
+        state.selectedPhotoFiles.forEach(function (item, idx) {
+          var targetName = buildRenamedPhotoFilename(item.file, idx, false);
+          var url = URL.createObjectURL(item.file);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = targetName;
+          a.click();
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        });
+        document.getElementById('photo-receipt').textContent = '已匯出 ' + state.selectedPhotoFiles.length + ' 個含座號檔名檔案';
+      });
+
+      function fileToBase64(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var res = String(reader.result || '');
+            var comma = res.indexOf(',');
+            resolve(comma !== -1 ? res.slice(comma + 1) : res);
+          };
+          reader.onerror = function () { reject(new Error('read error')); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function compressImageForUpload(file) {
+        return new Promise(function (resolve) {
+          if (file.size <= 900 * 1024 || file.type === 'image/gif') {
+            fileToBase64(file).then(function (b64) {
+              resolve({ base64: b64, mimeType: file.type || 'image/jpeg', converted: false });
+            }).catch(function () { resolve(null); });
+            return;
+          }
+          var img = new Image();
+          var objUrl = URL.createObjectURL(file);
+          img.onload = function () {
+            URL.revokeObjectURL(objUrl);
+            var maxEdge = 2800;
+            var w = img.naturalWidth || img.width;
+            var h = img.naturalHeight || img.height;
+            var scale = Math.min(1, maxEdge / Math.max(w, h));
+            var tw = Math.max(1, Math.round(w * scale));
+            var th = Math.max(1, Math.round(h * scale));
+            var canvas = document.createElement('canvas');
+            canvas.width = tw;
+            canvas.height = th;
+            var ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, tw, th);
+            var dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            var comma = dataUrl.indexOf(',');
+            resolve({ base64: dataUrl.slice(comma + 1), mimeType: 'image/jpeg', converted: true });
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(objUrl);
+            fileToBase64(file).then(function (b64) {
+              resolve({ base64: b64, mimeType: file.type || 'image/jpeg', converted: false });
+            }).catch(function () { resolve(null); });
+          };
+          img.src = objUrl;
+        });
+      }
+
+      document.getElementById('photo-submit-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var seat = padSeat(document.getElementById('photo-seat').value);
+        var cat = document.getElementById('photo-category').value;
+        var cap = document.getElementById('photo-caption').value.trim();
+        var receiptEl = document.getElementById('photo-receipt');
+        var compressOn = document.getElementById('photo-compress-toggle').checked;
+        if (seat === 'XX' || !cap) return;
+
+        if (state.selectedPhotoFiles.length === 0) {
+          receiptEl.textContent = '請先拖曳或選擇至少一張照片';
+          return;
+        }
+
+        var progressWrap = document.getElementById('photo-progress-wrap');
+        var progressFill = document.getElementById('photo-progress-fill');
+        progressWrap.classList.add('is-active');
+        progressFill.style.width = '0%';
+
+        var total = state.selectedPhotoFiles.length;
+        var completed = 0;
+        var nextIndex = 0;
+        var concurrency = 3;
+
+        async function worker() {
+          while (nextIndex < total) {
+            var idx = nextIndex++;
+            var item = state.selectedPhotoFiles[idx];
+            if (!item || item.status === '已上傳 ✓') continue;
+
+            item.status = compressOn ? '壓縮中…' : '讀取中…';
+            renderPhotoRenameList();
+
+            var payloadData = compressOn
+              ? await compressImageForUpload(item.file)
+              : await fileToBase64(item.file).then(function (b64) {
+                  return { base64: b64, mimeType: item.file.type || 'image/jpeg', converted: false };
+                }).catch(function () { return null; });
+
+            if (!payloadData) {
+              item.status = '讀取失敗';
+              renderPhotoRenameList();
+              continue;
+            }
+
+            var targetName = buildRenamedPhotoFilename(item.file, idx, payloadData.converted);
+            item.status = '上傳中…';
+            renderPhotoRenameList();
+
+            try {
+              await fetch(GAS_ENDPOINT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                  filename: targetName,
+                  mimeType: payloadData.mimeType,
+                  seat: seat,
+                  category: cat,
+                  caption: cap,
+                  base64: payloadData.base64
+                })
+              });
+              item.status = '已上傳 ✓';
+              state.photos.unshift({ id: '922-PHO-' + seat + '-' + idx, seat: seat, category: cat, caption: cap, filename: targetName });
+            } catch (err) {
+              item.status = '上傳失敗';
+            }
+
+            completed += 1;
+            progressFill.style.width = Math.round((completed / total) * 100) + '%';
+            receiptEl.textContent = '上傳進度：' + completed + ' / ' + total + ' 個檔案';
+            renderPhotoRenameList();
+            renderPhotoLog();
+          }
+        }
+
+        var workers = [];
+        for (var w = 0; w < Math.min(concurrency, total); w++) {
+          workers.push(worker());
+        }
+        await Promise.all(workers);
+
+        receiptEl.textContent = '完成：' + completed + ' / ' + total + ' 個檔案已送出至 Google Drive';
+        document.getElementById('photo-caption').value = '';
+      });
+
+      // 7. 畢業影片剪輯徵選：含座號檔名預覽與投票
+      function updateFilmFilenamePreview() {
+        var seat = padSeat(document.getElementById('film-seat').value);
+        var cat = document.getElementById('film-category').value || 'MainCut';
+        document.getElementById('film-filename-preview').textContent = '目標檔名：922_' + seat + '_Film_' + cat + '.mp4';
+      }
+
+      document.getElementById('film-seat').addEventListener('input', updateFilmFilenamePreview);
+      document.getElementById('film-category').addEventListener('change', updateFilmFilenamePreview);
+
+      function renderFilmQueue() {
+        var list = document.getElementById('film-queue-list');
+        var totalVotes = 0;
+        var html = '';
+
+        if (state.films.length === 0) {
+          list.innerHTML = '<div class="empty-state" style="margin-top:12px;"><span>目前尚無影片報名，請於左側填寫座號與作品名稱加入徵選。</span></div>';
+          document.getElementById('film-total-votes').textContent = '(總票數: 0)';
+          return;
+        }
+
+        state.films.forEach(function (f) {
+          var isVoted = state.votedFilmIds.indexOf(f.id) !== -1;
+          var count = f.votes + (isVoted ? 1 : 0);
+          totalVotes += count;
+
+          html += '<article class="film-entry">';
+          html += '<div style="min-width: 0; flex: 1;">';
+          html += '<div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:0.8125rem;">';
+          html += '<span class="track-tag track-solid">' + escapeHtml(f.category) + '</span>';
+          html += '<span class="tabular" style="color:var(--muted);">' + escapeHtml(f.duration) + '</span>';
+          html += '</div>';
+          html += '<h4 class="film-entry-title">' + escapeHtml(f.title) + '</h4>';
+          html += '<div style="font-size:0.875rem; color:var(--muted);">代表座號：922 #' + escapeHtml(f.seat) + ' · <code>' + escapeHtml(f.filename) + '</code></div>';
+          html += '</div>';
+          html += '<button type="button" class="vote-btn tabular' + (isVoted ? ' is-voted' : '') + '" data-vote-film="' + f.id + '">' +
+            (isVoted ? '已投票 ✓ (' + count + ')' : '投一票 (' + count + ')') +
+            '</button>';
+          html += '</article>';
+        });
+
+        list.innerHTML = html;
+        document.getElementById('film-total-votes').textContent = '(總票數: ' + totalVotes + ')';
+
+        list.querySelectorAll('[data-vote-film]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-vote-film');
+            var idx = state.votedFilmIds.indexOf(id);
+            if (idx === -1) state.votedFilmIds.push(id);
+            else state.votedFilmIds.splice(idx, 1);
+            writeStore('grad922_voted', state.votedFilmIds);
+            renderFilmQueue();
+          });
+        });
+      }
+
+      document.getElementById('film-submit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var seat = padSeat(document.getElementById('film-seat').value);
+        var title = document.getElementById('film-title').value.trim();
+        var cat = document.getElementById('film-category').value;
+        var dur = document.getElementById('film-duration').value.trim() || '03:00';
+        if (seat === 'XX' || !title) return;
+
+        var id = 'f' + Date.now();
+        var filename = '922_' + seat + '_Film_' + cat + '.mp4';
+        state.films.unshift({ id: id, seat: seat, title: title, category: cat, duration: dur, filename: filename, votes: 1 });
+        document.getElementById('film-title').value = '';
+        renderFilmQueue();
+      });
+
+      // 8. Monochrome PNG Graduation Badge Studio
+      var badgeCanvas = document.getElementById('badge-canvas');
+      var badgeCtx = badgeCanvas.getContext('2d');
+
+      function drawWordmarkOnCanvas(ctx, ox, oy, scale, color) {
+        var text = '922/GRAD';
+        ctx.fillStyle = color;
+        for (var i = 0; i < text.length; i++) {
+          var glyph = WORDMARK_GLYPHS[text[i]];
+          var gx = ox + i * 9 * scale;
+          for (var r = 0; r < 7; r++) {
+            for (var c = 0; c < 7; c++) {
+              if (glyph[r][c] === '#') {
+                ctx.fillRect(gx + c * scale, oy + r * scale, scale, scale);
+              }
+            }
+          }
+        }
+      }
+
+      function renderBadgeCanvas() {
+        var W = 720;
+        var H = 1000;
+        var b = state.badge;
+        var serial = '922-' + String(b.seed).padStart(4, '0');
+        document.getElementById('badge-copy-serial-btn').textContent = '(Copy serial: ' + serial + ')';
+
+        badgeCtx.fillStyle = '#ffffff';
+        badgeCtx.fillRect(0, 0, W, H);
+
+        badgeCtx.strokeStyle = '#0a0a0a';
+        badgeCtx.lineWidth = 4;
+        badgeCtx.strokeRect(18, 18, W - 36, H - 36);
+
+        badgeCtx.fillStyle = '#0a0a0a';
+        badgeCtx.fillRect(W / 2 - 48, 36, 96, 16);
+        badgeCtx.fillStyle = '#ffffff';
+        badgeCtx.fillRect(W / 2 - 44, 40, 88, 8);
+
+        drawWordmarkOnCanvas(badgeCtx, 48, 86, 6, '#0a0a0a');
+
+        badgeCtx.fillStyle = '#0a0a0a';
+        badgeCtx.fillRect(18, 158, W - 36, 3);
+
+        badgeCtx.fillStyle = '#0a0a0a';
+        badgeCtx.fillRect(48, 184, 210, 44);
+        badgeCtx.fillStyle = '#ffffff';
+        badgeCtx.font = '700 22px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        badgeCtx.textBaseline = 'middle';
+        badgeCtx.fillText(b.role.toUpperCase(), 64, 207);
+
+        badgeCtx.fillStyle = '#0a0a0a';
+        badgeCtx.font = '500 22px "SFMono-Regular", ui-monospace, monospace';
+        badgeCtx.textAlign = 'right';
+        badgeCtx.fillText(serial, W - 48, 207);
+        badgeCtx.textAlign = 'left';
+
+        var fieldX = 48;
+        var fieldY = 252;
+        var fieldW = W - 96;
+        var fieldH = 336;
+        badgeCtx.strokeStyle = '#0a0a0a';
+        badgeCtx.lineWidth = 3;
+        badgeCtx.strokeRect(fieldX, fieldY, fieldW, fieldH);
+
+        var cols = 26;
+        var rows = 14;
+        var cw = fieldW / cols;
+        var ch = fieldH / rows;
+        var s = (b.seed + b.name.length * 37) >>> 0;
+        function prng() {
+          s = (1664525 * s + 1013904223) >>> 0;
+          return (s & 0xffff) / 65536;
+        }
+        var pPhase = prng() * 6.28;
+
+        for (var ry = 0; ry < rows; ry++) {
+          for (var rx = 0; rx < cols; rx++) {
+            var fill = null;
+            if (b.pattern === 'Bayer 4x4') {
+              var n = 0.5 + 0.45 * Math.sin(rx * 0.35 + pPhase) * Math.cos(ry * 0.45 - pPhase);
+              var th = (BAYER_4X4[ry & 3][rx & 3] + 0.5) / 16;
+              if (n > th + 0.16) fill = '#0a0a0a';
+              else if (n > th - 0.05) fill = '#9a9a9a';
+            } else if (b.pattern === 'Automata') {
+              var bit = ((rx * 5 + ry * 3 + b.seed) ^ (rx << 1)) % 5;
+              if (bit === 0) fill = '#0a0a0a';
+              else if (bit === 2) fill = '#8a8a8a';
+            } else if (b.pattern === 'Pixel Mosaic') {
+              var rVal = prng();
+              if (rVal > 0.68) fill = '#0a0a0a';
+              else if (rVal > 0.42) fill = '#9a9a9a';
+            } else {
+              var bar = Math.floor(4 + 5 * Math.abs(Math.sin(rx * 0.42 + pPhase)));
+              if (rows - 1 - ry < bar) {
+                fill = (rx % 3 === 0) ? '#0a0a0a' : '#8a8a8a';
+              }
+            }
+            if (fill) {
+              badgeCtx.fillStyle = fill;
+              badgeCtx.fillRect(
+                Math.floor(fieldX + rx * cw),
+                Math.floor(fieldY + ry * ch),
+                Math.ceil(cw),
+                Math.ceil(ch)
+              );
+            }
+          }
+        }
+
+        badgeCtx.fillStyle = '#0a0a0a';
+        var displayName = b.name.trim() || '922 Graduate';
+        var nameSize = displayName.length > 18 ? 40 : 48;
+        badgeCtx.font = '900 ' + nameSize + 'px "Helvetica Neue", "Noto Sans TC", "Noto Sans CJK TC", sans-serif';
+        badgeCtx.textBaseline = 'alphabetic';
+        badgeCtx.fillText(displayName, 48, 666, W - 96);
+
+        badgeCtx.fillStyle = '#5a5a5a';
+        badgeCtx.font = '400 26px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        badgeCtx.fillText(b.handle.trim() || 'CLASS 922', 48, 712, W - 96);
+
+        badgeCtx.fillStyle = '#0a0a0a';
+        badgeCtx.fillRect(18, 770, W - 36, 3);
+
+        badgeCtx.font = '700 22px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        badgeCtx.fillText('12/30 DEADLINE · 922 GRADUATION', 48, 822);
+        badgeCtx.fillStyle = '#5a5a5a';
+        badgeCtx.font = '400 20px "Helvetica Neue", Helvetica, Arial, sans-serif';
+        badgeCtx.fillText('PORTAL: HTTPS://822OS.VERCEL.APP/', 48, 856);
+
+        var bx = 48;
+        var by = 890;
+        var bh = 62;
+        var seedBars = b.seed;
+        for (var k = 0; k < 56; k++) {
+          seedBars = (seedBars * 1103515245 + 12345) >>> 0;
+          var barW = ((seedBars >>> 16) % 3) * 4 + 4;
+          if (k % 2 === 0) {
+            badgeCtx.fillStyle = '#0a0a0a';
+            badgeCtx.fillRect(bx, by, barW, bh);
+          }
+          bx += barW + 4;
+          if (bx > W - 64) break;
+        }
+      }
+
+      document.getElementById('badge-name').addEventListener('input', function (e) {
+        state.badge.name = e.target.value;
+        renderBadgeCanvas();
+      });
+      document.getElementById('badge-handle').addEventListener('input', function (e) {
+        state.badge.handle = e.target.value;
+        renderBadgeCanvas();
+      });
+      document.getElementById('badge-role').addEventListener('change', function (e) {
+        state.badge.role = e.target.value;
+        renderBadgeCanvas();
+      });
+      document.getElementById('badge-pattern').addEventListener('change', function (e) {
+        state.badge.pattern = e.target.value;
+        renderBadgeCanvas();
+      });
+
+      document.getElementById('badge-randomize-btn').addEventListener('click', function () {
+        state.badge.seed = Math.floor(1000 + Math.random() * 8999);
+        renderBadgeCanvas();
+      });
+
+      document.getElementById('badge-download-btn').addEventListener('click', function () {
+        var link = document.createElement('a');
+        link.download = '922-grad-pass-' + state.badge.seed + '.png';
+        link.href = badgeCanvas.toDataURL('image/png');
+        link.click();
+      });
+
+      document.getElementById('badge-copy-serial-btn').addEventListener('click', function () {
+        var serial = '922-' + String(state.badge.seed).padStart(4, '0');
+        var btn = document.getElementById('badge-copy-serial-btn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(serial).catch(function () {});
+        }
+        btn.textContent = '(Copied: ' + serial + ')';
+        window.setTimeout(function () {
+          btn.textContent = '(Copy serial: ' + serial + ')';
+        }, 1800);
+      });
+
+      // Initial renders
+      applyMotionState();
+      syncScheduleFilters();
+      renderSchedule();
+      renderPhotoRenameList();
+      renderPhotoLog();
+      updateFilmFilenamePreview();
+      renderFilmQueue();
+      renderBadgeCanvas();
+    })();
+  </script>
+</body>
+</html>
