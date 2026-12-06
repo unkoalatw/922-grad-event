@@ -2779,33 +2779,46 @@
       var exportBtn = document.getElementById('inline-export-btn');
       var resetBtn = document.getElementById('inline-reset-btn');
 
-      var targets = Array.prototype.slice.call(
-        document.querySelectorAll('header a, main h1, main h2, main h3, main p, main span.eyebrow, main li, main a.btn-primary, main a.btn-secondary, main a.btn-paren, main button.filter-btn, footer p, footer a')
-      ).filter(function (el) {
-        return !el.closest('#inline-edit-bar') && !el.querySelector('input, textarea, select, canvas, svg');
-      });
+      var SELECTOR = [
+        'header a',
+        '.hero-meta-bar span',
+        '.marquee-track span',
+        'main h1', 'main h2', 'main h3', 'main p',
+        'main span.eyebrow', 'main li',
+        'main a.btn-primary', 'main a.btn-secondary', 'main a.btn-paren',
+        'main button.filter-btn',
+        '.panel-box-head span', '.spec-cell span',
+        '#schedule-container h3', '#schedule-container p', '#schedule-container span',
+        'footer p', 'footer a'
+      ].join(', ');
 
       var saved = {};
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
 
-      targets.forEach(function (el, idx) {
-        el.dataset.editId = 'txt_' + idx;
-        if (saved['txt_' + idx] !== undefined) {
-          el.innerText = saved['txt_' + idx];
-        }
-        el.addEventListener('input', function () {
-          saved[el.dataset.editId] = el.innerText;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+      function getTargets() {
+        return Array.prototype.slice.call(document.querySelectorAll(SELECTOR)).filter(function (el) {
+          return !el.closest('#inline-edit-bar') && !el.querySelector('input, textarea, select, canvas, svg');
         });
-        el.addEventListener('click', function (e) {
-          if (editEnabled && (el.tagName === 'A' || el.tagName === 'BUTTON')) {
-            e.preventDefault();
-          }
-        });
-      });
+      }
 
-      function applyMode() {
-        targets.forEach(function (el) {
+      function bindTargets() {
+        var targets = getTargets();
+        targets.forEach(function (el, idx) {
+          if (!el.dataset.editId) {
+            el.dataset.editId = 'txt_' + idx;
+            if (saved[el.dataset.editId] !== undefined) {
+              el.innerText = saved[el.dataset.editId];
+            }
+            el.addEventListener('input', function () {
+              saved[el.dataset.editId] = el.innerText;
+              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+            });
+            el.addEventListener('click', function (e) {
+              if (editEnabled && (el.tagName === 'A' || el.tagName === 'BUTTON')) {
+                e.preventDefault();
+              }
+            });
+          }
           if (editEnabled) {
             el.setAttribute('contenteditable', 'true');
             el.setAttribute('data-inline-editable', 'true');
@@ -2814,8 +2827,19 @@
             el.removeAttribute('data-inline-editable');
           }
         });
+      }
+
+      function applyMode() {
+        bindTargets();
         statusEl.textContent = editEnabled ? '✏️ 頁面文字編輯模式：開啟' : '👁️ 預覽模式（不可編輯）';
         toggleBtn.textContent = editEnabled ? '切換預覽' : '開啟編輯';
+      }
+
+      var schedEl = document.getElementById('schedule-container');
+      if (schedEl && window.MutationObserver) {
+        new MutationObserver(function () {
+          if (editEnabled) bindTargets();
+        }).observe(schedEl, { childList: true, subtree: true });
       }
 
       toggleBtn.onclick = function () {
@@ -2825,8 +2849,8 @@
 
       exportBtn.onclick = function () {
         var out = { _meta: { project: '922/GRAD-inline', exportedAt: new Date().toISOString() }, texts: {} };
-        targets.forEach(function (el) {
-          out.texts[el.dataset.editId] = el.innerText;
+        getTargets().forEach(function (el) {
+          if (el.dataset.editId) out.texts[el.dataset.editId] = el.innerText;
         });
         var blob = new Blob([JSON.stringify(out, null, 2)], { type: 'application/json;charset=utf-8' });
         var url = URL.createObjectURL(blob);
