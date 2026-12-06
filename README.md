@@ -4,13 +4,17 @@
 
 ## 主要功能
 - **活動時程 (`#programme`)**：畢業系列活動日程表與收藏篩選。
-- **畢冊照片徵集 (`#photos`)**：支援 Google Drive 式拖曳／複選檔案／選擇資料夾、自動依座號命名（`922_<座號>_<分類>_<序號>`）、智慧壓縮與 3 路並行直傳至 Google Drive。
+- **畢冊照片徵集 (`#photos`)**：Google Drive 式拖曳／複選檔案／選擇資料夾、自動依座號命名（`922_<座號>_<分類>_<序號>`）、無 Base64、無壓縮原圖直傳 Google Drive。
 - **畢業影片剪輯徵選 (`#film`)**：組別規範、座號檔名預覽與即時票選。
 - **922OS 專屬網站 (`#portal`)**：串接 `https://822os.vercel.app/`。
 - **黑白畢業紀念通行證 (`#pass`)**：可自訂座號、身分與黑白光柵紋樣並下載 `720×1000` PNG。
 
-## Vercel 部署方式
-本專案為零相依純靜態網站，直接在 [Vercel](https://vercel.com/new) 匯入 `unkoalatw/922-grad-event`，無需任何 Build Command 即可上線。
+## Vercel + Google Drive 直傳設定（免 GAS）
+本專案透過 `api/upload-session.js`（零相依 Node.js Serverless Function）向 Google Drive API v3 申請 Resumable Upload 網址，再由瀏覽器將原始檔案二進位直傳進指定資料夾：
 
-## Google Drive 上傳後端
-參考 `google-apps-script.gs` 部署為 Google Apps Script 網頁應用程式（執行身分：`Me`、存取權限：`Anyone`），並將 `/exec` 網址填入 `index.html` 的 `GAS_ENDPOINT`。
+1. 前往 Google Cloud Console 建立一個 **Service Account**，產生並下載 JSON 金鑰。
+2. 到目標 Google Drive 資料夾（`1GsG3Q6JpJxcvgEoXCiqNafz2mLF1bhn5`）點選 **共用**，將該 Service Account 的 Email（`...@...iam.gserviceaccount.com`）設為 **編輯者（Editor）**。
+3. 在 Vercel 專案設定 **Environment Variables**：
+   - `GOOGLE_SERVICE_ACCOUNT_JSON`：貼上完整的 Service Account JSON 內容
+   - `GOOGLE_DRIVE_FOLDER_ID`：`1GsG3Q6JpJxcvgEoXCiqNafz2mLF1bhn5`（未填亦會預設使用此 ID）
+4. 重新 Deploy Vercel 即可啟用免登入、無壓縮原圖直傳。

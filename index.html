@@ -1707,8 +1707,8 @@
     (function () {
       'use strict';
 
-      // Google Apps Script Web App URL（免登入直接上傳 Google Drive）
-      var GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzkmJI26FsISoi7Vec7d9573NM77H-pDf2x3Q_72A5bUdU6YSfpi3voIW4AfOrBhOyo/exec';
+      // Vercel Serverless API（免 GAS、免登入，取得 Google Drive Resumable Upload 直傳網址）
+      var UPLOAD_SESSION_API = '/api/upload-session';
       var GDRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1GsG3Q6JpJxcvgEoXCiqNafz2mLF1bhn5';
 
       var WORDMARK_GLYPHS = {
@@ -2412,27 +2412,49 @@
             if (!item || item.status === '已上傳 ✓') continue;
 
             var targetName = buildRenamedPhotoFilename(item.file, idx);
-            item.status = '原圖上傳中…';
+            item.status = '建立上傳通道…';
             renderPhotoRenameList();
 
-            var qs = new URLSearchParams({
-              filename: targetName,
-              mimeType: item.file.type || 'application/octet-stream',
-              seat: seat,
-              category: cat,
-              caption: cap
-            });
-
             try {
-              await fetch(GAS_ENDPOINT + '?' + qs.toString(), {
+              var sessionRes = await fetch(UPLOAD_SESSION_API, {
                 method: 'POST',
-                mode: 'no-cors',
-                body: item.file
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  filename: targetName,
+                  mimeType: item.file.type || 'application/octet-stream',
+                  seat: seat,
+                  category: cat,
+                  caption: cap
+                })
               });
+              var sessionJson = await sessionRes.json();
+              if (!sessionRes.ok || !sessionJson.uploadUrl) {
+                throw new Error(sessionJson.error || '無法建立上傳通道');
+              }
+
+              await new Promise(function (resolve, reject) {
+                var xhr = new XMLHttpRequest();
+                xhr.open('PUT', sessionJson.uploadUrl, true);
+                xhr.setRequestHeader('Content-Type', item.file.type || 'application/octet-stream');
+                xhr.upload.onprogress = function (ev) {
+                  if (ev.lengthComputable) {
+                    var pct = Math.round((ev.loaded / ev.total) * 100);
+                    item.status = '直傳中 ' + pct + '%';
+                    renderPhotoRenameList();
+                  }
+                };
+                xhr.onload = function () {
+                  if (xhr.status >= 200 && xhr.status < 300) resolve();
+                  else reject(new Error('HTTP ' + xhr.status));
+                };
+                xhr.onerror = function () { reject(new Error('網路錯誤')); };
+                xhr.send(item.file);
+              });
+
               item.status = '已上傳 ✓';
               state.photos.unshift({ id: '922-PHO-' + seat + '-' + idx, seat: seat, category: cat, caption: cap, filename: targetName });
             } catch (err) {
-              item.status = '上傳失敗';
+              item.status = '失敗：' + (err.message || '請確認 Vercel 環境變數');
             }
 
             completed += 1;
