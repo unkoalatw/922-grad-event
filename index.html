@@ -1707,8 +1707,9 @@
     (function () {
       'use strict';
 
-      // Vercel Serverless API（免 GAS、免登入，取得 Google Drive Resumable Upload 直傳網址）
-      var UPLOAD_SESSION_API = '/api/upload-session';
+      // 922OS Serverless API（依據 API_DOCS.md：支援 CORS 跨網域 multipart/form-data 原圖直傳）
+      var API_BASE_URL = 'https://822os.vercel.app/api';
+      var TARGET_ALBUM = '922 畢冊照片徵集';
       var GDRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1GsG3Q6JpJxcvgEoXCiqNafz2mLF1bhn5';
 
       var WORDMARK_GLYPHS = {
@@ -2412,30 +2413,19 @@
             if (!item || item.status === '已上傳 ✓') continue;
 
             var targetName = buildRenamedPhotoFilename(item.file, idx);
-            item.status = '建立上傳通道…';
+            item.status = '準備上傳…';
             renderPhotoRenameList();
 
             try {
-              var sessionRes = await fetch(UPLOAD_SESSION_API, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  filename: targetName,
-                  mimeType: item.file.type || 'application/octet-stream',
-                  seat: seat,
-                  category: cat,
-                  caption: cap
-                })
-              });
-              var sessionJson = await sessionRes.json();
-              if (!sessionRes.ok || !sessionJson.uploadUrl) {
-                throw new Error(sessionJson.error || '無法建立上傳通道');
-              }
+              var formData = new FormData();
+              formData.append('album', TARGET_ALBUM + ' · ' + cat);
+              formData.append('author', '922 #' + seat);
+              formData.append('caption', '[' + targetName + '] ' + cap);
+              formData.append('file', item.file, targetName);
 
-              await new Promise(function (resolve, reject) {
+              var resJson = await new Promise(function (resolve, reject) {
                 var xhr = new XMLHttpRequest();
-                xhr.open('PUT', sessionJson.uploadUrl, true);
-                xhr.setRequestHeader('Content-Type', item.file.type || 'application/octet-stream');
+                xhr.open('POST', API_BASE_URL + '/photos', true);
                 xhr.upload.onprogress = function (ev) {
                   if (ev.lengthComputable) {
                     var pct = Math.round((ev.loaded / ev.total) * 100);
@@ -2444,17 +2434,25 @@
                   }
                 };
                 xhr.onload = function () {
-                  if (xhr.status >= 200 && xhr.status < 300) resolve();
-                  else reject(new Error('HTTP ' + xhr.status));
+                  var parsed = {};
+                  try {
+                    parsed = JSON.parse(xhr.responseText || '{}');
+                  } catch (e) {}
+                  if (xhr.status >= 200 && xhr.status < 300 && parsed.ok !== false) {
+                    resolve(parsed);
+                  } else {
+                    reject(new Error(parsed.error || ('HTTP ' + xhr.status)));
+                  }
                 };
                 xhr.onerror = function () { reject(new Error('網路錯誤')); };
-                xhr.send(item.file);
+                xhr.send(formData);
               });
 
+              var photoId = (resJson.photo && resJson.photo.id) ? resJson.photo.id : ('922-PHO-' + seat + '-' + idx);
               item.status = '已上傳 ✓';
-              state.photos.unshift({ id: '922-PHO-' + seat + '-' + idx, seat: seat, category: cat, caption: cap, filename: targetName });
+              state.photos.unshift({ id: photoId, seat: seat, category: cat, caption: cap, filename: targetName });
             } catch (err) {
-              item.status = '失敗：' + (err.message || '請確認 Vercel 環境變數');
+              item.status = '失敗：' + (err.message || '請確認 922OS API 連線');
             }
 
             completed += 1;
@@ -2471,7 +2469,7 @@
         }
         await Promise.all(workers);
 
-        receiptEl.textContent = '完成：' + completed + ' / ' + total + ' 個原圖已直傳至 Google Drive';
+        receiptEl.textContent = '完成：' + completed + ' / ' + total + ' 個原圖已上傳至 922OS 相簿 API';
         document.getElementById('photo-caption').value = '';
       });
 

@@ -1,20 +1,20 @@
-# 922/GRAD — 922 畢業系列活動網站
+# 922/GRAD — 922 班畢業活動與徵集網站
 
-純黑白極簡風格（思源黑體超粗體 `Noto Sans TC 900` + Neo-Grotesque 英文排版）的 922 畢業活動整合頁面。
+922 班專屬畢業活動網站（純黑白 Neo-Grotesque + 思源黑體超粗體），包含活動時程、畢冊照片徵集（支援 Google Drive 風格多檔／資料夾拖放、座號自動重新命名、無 Base64、無畫質壓縮）、畢業影片剪輯徵選與活動報名。
 
-## 主要功能
-- **活動時程 (`#programme`)**：畢業系列活動日程表與收藏篩選。
-- **畢冊照片徵集 (`#photos`)**：Google Drive 式拖曳／複選檔案／選擇資料夾、自動依座號命名（`922_<座號>_<分類>_<序號>`）、無 Base64、無壓縮原圖直傳 Google Drive。
-- **畢業影片剪輯徵選 (`#film`)**：組別規範、座號檔名預覽與即時票選。
-- **922OS 專屬網站 (`#portal`)**：串接 `https://822os.vercel.app/`。
-- **黑白畢業紀念通行證 (`#pass`)**：可自訂座號、身分與黑白光柵紋樣並下載 `720×1000` PNG。
+## 上傳架構（922OS Serverless API）
 
-## Vercel + Google Drive 直傳設定（免 GAS）
-本專案透過 `api/upload-session.js`（零相依 Node.js Serverless Function）向 Google Drive API v3 申請 Resumable Upload 網址，再由瀏覽器將原始檔案二進位直傳進指定資料夾：
+本專案的畢冊照片徵集表單直接串接 `922OS` 的無伺服器相簿 API（詳見 `API_DOCS.md`）：
 
-1. 前往 Google Cloud Console 建立一個 **Service Account**，產生並下載 JSON 金鑰。
-2. 到目標 Google Drive 資料夾（`1GsG3Q6JpJxcvgEoXCiqNafz2mLF1bhn5`）點選 **共用**，將該 Service Account 的 Email（`...@...iam.gserviceaccount.com`）設為 **編輯者（Editor）**。
-3. 在 Vercel 專案設定 **Environment Variables**：
-   - `GOOGLE_SERVICE_ACCOUNT_JSON`：貼上完整的 Service Account JSON 內容
-   - `GOOGLE_DRIVE_FOLDER_ID`：`1GsG3Q6JpJxcvgEoXCiqNafz2mLF1bhn5`（未填亦會預設使用此 ID）
-4. 重新 Deploy Vercel 即可啟用免登入、無壓縮原圖直傳。
+- **Endpoint**: `POST https://822os.vercel.app/api/photos`（可於 `index.html` 的 `API_BASE_URL` 調整）
+- **Content-Type**: `multipart/form-data`（不使用 Base64，不壓縮原圖畫質）
+- **傳送欄位**:
+  - `album`: `922 畢冊照片徵集 · <分類>`
+  - `author`: `922 #<座號>`
+  - `caption`: `[922_<座號>_<分類>_<序號>.<ext>] <圖說>`
+  - `file`: 原始檔案二進位內容（`XMLHttpRequest` 即時回報上傳進度）
+
+## Vercel 部署
+
+本專案為純靜態前端網站（`index.html`），可直接匯入 Vercel 部署，無需額外設定 GAS 或後端環境變數。
+若 `922OS` API 部署於其他網域，請更新 `index.html` 中的 `API_BASE_URL`。
