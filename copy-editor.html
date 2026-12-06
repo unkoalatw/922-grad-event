@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>922/GRAD — 文案編輯與 JSON 匯出工具</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0a0a0a;
+      --muted: #525252;
+      --surface: #f4f4f2;
+      --border: #0a0a0a;
+      --font-sans: 'Inter', 'Noto Sans TC', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .brand span {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button, .btn {
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    button:hover, .btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .btn-primary:hover {
+      background: #2b2b2b;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+    .intro {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    .intro h1 {
+      margin: 0 0 8px 0;
+      font-weight: 900;
+      font-size: 1.5rem;
+    }
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+    .section-card {
+      border: 1.5px solid var(--border);
+      margin-bottom: 24px;
+      background: var(--bg);
+    }
+    .section-head {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 18px;
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .section-head span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.8;
+    }
+    .field-list {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+    .field-key {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      resize: vertical;
+    }
+    textarea:focus, input[type="text"]:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+    .field-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .mini-btn {
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-width: 1px;
+    }
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 12px 18px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      display: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">922/GRAD <span>COPYWRITING EDITOR</span></div>
+    <div class="actions">
+      <label class="btn" style="display:inline-flex;align-items:center;">
+        匯入 JSON
+        <input type="file" id="import-json" accept=".json,application/json" style="display:none;" />
+      </label>
+      <button type="button" id="reset-all">全部重設</button>
+      <button type="button" id="copy-json">複製 JSON</button>
+      <button type="button" id="export-json" class="btn-primary">匯出 JSON 檔案 ↗</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>922/GRAD 網站文案編輯器</h1>
+      <p>在下方直接修改各區塊的文字內容。確認無誤後，點擊右上角「<strong>匯出 JSON 檔案</strong>」或「<strong>複製 JSON</strong>」，把內容傳給我，我就會幫你把主網站的文案全部換成你的版本！</p>
+    </div>
+
+    <div id="editor-root"></div>
+  </main>
+
+  <div id="toast"></div>
+
+  <script>
+    var DEFAULT_SECTIONS = [
+      {
+        id: 'hero',
+        title: '01 / Hero 主視覺區',
+        tag: '#top',
+        fields: [
+          { key: 'hero_eyebrow', label: '頂部小標 (Eyebrow)', type: 'text', value: '(畢冊照片徵集 · 影片剪輯徵選 · 922OS)' },
+          { key: 'hero_title', label: '主標題 (H1)', type: 'textarea', value: '922 畢業季，\n把三年收進最後一次。' },
+          { key: 'hero_subtitle', label: '主視覺說明文字', type: 'textarea', value: '歡迎來到 922 畢業系列活動主頁。在正式離開校園之前，我們一起完成三件事：依座號命名並上傳畢冊底片、參加畢業影片剪輯徵選，並在專屬網站 922OS 留下所有紀錄。' },
+          { key: 'hero_cta_primary', label: '主要按鈕文字', type: 'text', value: '開啟 922OS 專屬網站 ↗' }
+        ]
+      },
+      {
+        id: 'photo',
+        title: '02 / 畢冊照片徵集區',
+        tag: '#photo',
+        fields: [
+          { key: 'photo_eyebrow', label: '區塊小標', type: 'text', value: '(Yearbook Photo Call · 922OS API)' },
+          { key: 'photo_title', label: '區塊標題', type: 'text', value: '畢冊照片徵集' },
+          { key: 'photo_rule', label: '檔名規範說明', type: 'textarea', value: '系統會自動將上傳檔案依座號重新命名為 922_<座號>_<分類>_<序號>，再無損直傳至 922OS 相簿 API（不經 Base64、不壓縮畫質）。' },
+          { key: 'photo_form_title', label: '表單標題', type: 'text', value: '標註座號並無損上傳' },
+          { key: 'photo_submit_btn', label: '送出按鈕文字', type: 'text', value: '登錄並上傳原圖 ↗' }
+        ]
+      },
+      {
+        id: 'film',
+        title: '03 / 畢業影片剪輯徵選區',
+        tag: '#film',
+        fields: [
+          { key: 'film_eyebrow', label: '區塊小標', type: 'text', value: '(Graduation Film Contest)' },
+          { key: 'film_title', label: '區塊標題', type: 'text', value: '畢業影片剪輯徵選' },
+          { key: 'film_desc', label: '徵選說明', type: 'textarea', value: '只要你有素材、有節奏感，歡迎單人或組隊報名。影片檔案同樣須標上代表座號（如 922_14_Film_MainCut.mp4），入選作品將於首映會播映並收錄於 922OS。' }
+        ]
+      },
+      {
+        id: 'portal',
+        title: '04 / 922OS 專屬網站介紹區',
+        tag: '#portal',
+        fields: [
+          { key: 'portal_eyebrow', label: '區塊小標', type: 'text', value: '(922OS · Official Graduation Portal)' },
+          { key: 'portal_title', label: '區塊標題', type: 'text', value: '歡迎來到 922OS — 我們的班級專屬畢業時光系統。' },
+          { key: 'portal_lead', label: '核心標語', type: 'textarea', value: '專為 922 班打造的線上畢業紀念空間，把三年來的照片、回憶、對話與互動收進極簡「網頁桌面系統」。' },
+          { key: 'portal_desc', label: '登入與使用說明', type: 'textarea', value: '無論用電腦或手機打開瀏覽器，都能像操作電腦桌面一樣點開各種專屬 App。使用專屬班級信箱（@922os.com 或 @822os.com）與個人密碼登入即可完整互動；手機用戶也可「加入主畫面」當作 App 使用。' },
+          { key: 'portal_feat_1', label: '功能 1：班級相簿', type: 'textarea', value: '依活動主題整理照片、雙擊點愛心與留言；支援活動頁無損原圖直接匯入「API 開放相簿」，並可一鍵打包下載完整相簿（ZIP 原圖／JSON）。' },
+          { key: 'portal_feat_2', label: '功能 2：班級回溫室', type: 'textarea', value: '支援全班大群聊與同學一對一私聊，訊息即時送達、可收回或編輯，所有對話皆經過加密保護。' },
+          { key: 'portal_feat_3', label: '功能 3：學生名冊 & 互動座位表', type: 'textarea', value: '收錄頭像、座號、個人語錄與能力雷達圖；點開教室座位表，登入後還能親自換位子。' },
+          { key: 'portal_feat_4', label: '功能 4：回憶里程碑 & 時光膠囊', type: 'textarea', value: '用時間軸記錄開學、比賽、畢旅到畢業典禮，支援 Emoji 共鳴，並收錄導師畢業信與紀念影片。' },
+          { key: 'portal_feat_5', label: '功能 5：班級互動小工具', type: 'textarea', value: '畢業拍貼祝福牆、班級投票 & 匿名樹洞、即時塗鴉白板 & 桌面便利貼、班級點唱機 & 語音廣播、在線揮手打招呼。' }
+        ]
+      },
+      {
+        id: 'footer',
+        title: '05 / Footer 頁尾',
+        tag: 'footer',
+        fields: [
+          { key: 'footer_note', label: '頁尾註記', type: 'text', value: '922 畢業籌備委員會 · 專屬網站：822os.vercel.app' }
+        ]
+      }
+    ];
+
+    var state = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () { t.style.display = 'none'; }, 2400);
+    }
+
+    function render() {
+      var root = document.getElementById('editor-root');
+      root.innerHTML = '';
+      state.forEach(function (sec, sIdx) {
+        var card = document.createElement('section');
+        card.className = 'section-card';
+        card.innerHTML = '<div class="section-head">' + sec.title + '<span>' + sec.tag + '</span></div>';
+
+        var list = document.createElement('div');
+        list.className = 'field-list';
+
+        sec.fields.forEach(function (f, fIdx) {
+          var item = document.createElement('div');
+          item.className = 'field-item';
+
+          var label = document.createElement('div');
+          label.className = 'field-label';
+          label.innerHTML = '<span>' + f.label + '</span><span class="field-key">' + f.key + '</span>';
+
+          var input = f.type === 'textarea' ? document.createElement('textarea') : document.createElement('input');
+          if (f.type !== 'textarea') input.type = 'text';
+          if (f.type === 'textarea') input.rows = 3;
+          input.value = f.value;
+
+          var tools = document.createElement('div');
+          tools.className = 'field-tools';
+          var countSpan = document.createElement('span');
+          countSpan.textContent = f.value.length + ' 字';
+
+          var btnGroup = document.createElement('div');
+          btnGroup.style.display = 'flex';
+          btnGroup.style.gap = '6px';
+
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'mini-btn';
+          copyBtn.textContent = '複製';
+          copyBtn.onclick = function () {
+            navigator.clipboard.writeText(input.value).then(function () {
+              showToast('已複製：' + f.label);
+            });
+          };
+
+          var resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'mini-btn';
+          resetBtn.textContent = '重設';
+          resetBtn.onclick = function () {
+            var defVal = DEFAULT_SECTIONS[sIdx].fields[fIdx].value;
+            f.value = defVal;
+            input.value = defVal;
+            countSpan.textContent = defVal.length + ' 字';
+            showToast('已重設：' + f.label);
+          };
+
+          input.addEventListener('input', function () {
+            f.value = input.value;
+            countSpan.textContent = input.value.length + ' 字';
+          });
+
+          btnGroup.appendChild(copyBtn);
+          btnGroup.appendChild(resetBtn);
+          tools.appendChild(countSpan);
+          tools.appendChild(btnGroup);
+
+          item.appendChild(label);
+          item.appendChild(input);
+          item.appendChild(tools);
+          list.appendChild(item);
+        });
+
+        card.appendChild(list);
+        root.appendChild(card);
+      });
+    }
+
+    function buildExportObject() {
+      var out = { _meta: { project: '922/GRAD', exportedAt: new Date().toISOString() } };
+      state.forEach(function (sec) {
+        out[sec.id] = {};
+        sec.fields.forEach(function (f) {
+          out[sec.id][f.key] = f.value;
+        });
+      });
+      return out;
+    }
+
+    document.getElementById('export-json').onclick = function () {
+      var jsonStr = JSON.stringify(buildExportObject(), null, 2);
+      var blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '922-copywriting.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 922-copywriting.json');
+    };
+
+    document.getElementById('copy-json').onclick = function () {
+      var jsonStr = JSON.stringify(buildExportObject(), null, 2);
+      navigator.clipboard.writeText(jsonStr).then(function () {
+        showToast('已複製完整 JSON 到剪貼簿');
+      });
+    };
+
+    document.getElementById('reset-all').onclick = function () {
+      state = JSON.parse(JSON.stringify(DEFAULT_SECTIONS));
+      render();
+      showToast('已全部重設為預設文案');
+    };
+
+    document.getElementById('import-json').onchange = function (ev) {
+      var file = ev.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var data = JSON.parse(reader.result);
+          state.forEach(function (sec) {
+            if (data[sec.id]) {
+              sec.fields.forEach(function (f) {
+                if (typeof data[sec.id][f.key] === 'string') {
+                  f.value = data[sec.id][f.key];
+                }
+              });
+            }
+          });
+          render();
+          showToast('已成功匯入 JSON');
+        } catch (e) {
+          showToast('JSON 格式錯誤，無法匯入');
+        }
+      };
+      reader.readAsText(file);
+    };
+
+    render();
+  </script>
+</body>
+</html>
