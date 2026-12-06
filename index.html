@@ -2048,6 +2048,7 @@
       // 5. Programme / Schedule
       function updateSavedCounter() {
         var btn = document.getElementById('saved-only-btn');
+        if (!btn) return;
         btn.textContent = '(Saved: ' + state.savedIds.length + ')';
         btn.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
         btn.style.textDecoration = state.savedOnly ? 'underline' : 'none';
@@ -2198,7 +2199,8 @@
         });
       });
 
-      document.getElementById('saved-only-btn').addEventListener('click', function () {
+      var savedOnlyBtn = document.getElementById('saved-only-btn');
+      if (savedOnlyBtn) savedOnlyBtn.addEventListener('click', function () {
         state.savedOnly = !state.savedOnly;
         syncScheduleFilters();
         renderSchedule();
@@ -2213,7 +2215,8 @@
 
       function buildRenamedPhotoFilename(file, index) {
         var seat = padSeat(document.getElementById('photo-seat').value);
-        var cat = document.getElementById('photo-category').value || 'Daily';
+        var catEl = document.getElementById('photo-category');
+        var cat = (catEl && catEl.value) ? catEl.value : 'Photo';
         var ext = 'jpg';
         if (file && file.name && file.name.indexOf('.') !== -1) {
           ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
@@ -2313,7 +2316,8 @@
       }
 
       document.getElementById('photo-seat').addEventListener('input', renderPhotoRenameList);
-      document.getElementById('photo-category').addEventListener('change', renderPhotoRenameList);
+      var photoCatEl = document.getElementById('photo-category');
+      if (photoCatEl) photoCatEl.addEventListener('change', renderPhotoRenameList);
 
       var photoFileInput = document.getElementById('photo-file-input');
       var photoFolderInput = document.getElementById('photo-folder-input');
@@ -2379,7 +2383,8 @@
       document.getElementById('photo-submit-form').addEventListener('submit', async function (e) {
         e.preventDefault();
         var seat = padSeat(document.getElementById('photo-seat').value);
-        var cat = document.getElementById('photo-category').value;
+        var catEl = document.getElementById('photo-category');
+        var cat = (catEl && catEl.value) ? catEl.value : 'Photo';
         var cap = document.getElementById('photo-caption').value.trim();
         var receiptEl = document.getElementById('photo-receipt');
         if (seat === 'XX' || !cap) return;
