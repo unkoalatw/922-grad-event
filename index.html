@@ -868,12 +868,117 @@
       background-color: #1c1c1c;
       border-color: var(--bg);
     }
-    .photo-single-col {
+    .upload-studio {
       margin-top: 28px;
-      max-width: 820px;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+      box-shadow: 6px 6px 0 var(--ink);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 900px) {
+      .upload-studio {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      }
+    }
+
+    .upload-studio-main {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .upload-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .upload-steps strong {
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .photo-field-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .photo-field-row {
+        grid-template-columns: 168px minmax(0, 1fr);
+      }
+    }
+
+    .upload-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-soft);
+    }
+
+    .filename-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--tint);
+      border: 1px solid var(--rule-soft);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .upload-studio-tray {
+      background: var(--tint);
+      border-top: 1.5px solid var(--ink);
+      padding: 28px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .upload-studio-tray {
+        border-top: 0;
+        border-left: 1.5px solid var(--ink);
+      }
+    }
+
+    .upload-rule-banner {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--rule-soft);
+      border-left: 3px solid var(--ink);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .tray-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .upload-log-block {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-soft);
     }
     .panel-box {
       border: 1px solid var(--rule);
@@ -931,42 +1036,73 @@
       font-weight: 400;
     }
 
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+      background: var(--bg);
+    }
+
     .file-drop {
-      border: 1px dashed var(--ink);
-      background: var(--tint);
-      padding: 16px;
+      border: 1.5px dashed var(--ink);
+      background-color: var(--tint);
+      background-image: radial-gradient(rgba(10, 10, 10, 0.12) 1px, transparent 1px);
+      background-size: 16px 16px;
+      padding: 34px 24px;
       font-size: 0.875rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       cursor: pointer;
-      transition: background-color 120ms ease, border-style 120ms ease;
+      transition: background-color 150ms ease, border-style 150ms ease, transform 150ms ease, box-shadow 150ms ease;
     }
 
     .file-drop:hover {
       border-style: solid;
-      background: var(--bg);
+      background-color: var(--bg);
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: translate(-2px, -2px);
     }
 
     .file-drop.is-dragover {
       border-style: solid;
-      background: var(--bg);
+      background-color: var(--bg);
+      box-shadow: 6px 6px 0 var(--ink);
+      transform: translate(-2px, -2px);
       outline: 2px solid var(--ink);
-      outline-offset: -4px;
+      outline-offset: -6px;
+    }
+
+    .upload-icon-box {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
     }
 
     .drive-picker-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-top: 8px;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
     }
 
     .drive-picker-btn {
-      padding: 6px 12px;
+      padding: 8px 14px;
       border: 1px solid var(--ink);
       background: var(--bg);
       color: var(--ink);
       font-size: 0.8125rem;
       font-weight: 700;
+      transition: background-color 120ms ease, color 120ms ease;
     }
 
     .drive-picker-btn:hover {
@@ -976,7 +1112,7 @@
 
     .upload-progress-wrap {
       display: none;
-      margin-top: 10px;
+      margin-top: 2px;
     }
 
     .upload-progress-wrap.is-active {
@@ -998,18 +1134,20 @@
     }
 
     .rename-preview-list {
-      margin: 10px 0 0 0;
+      margin: 0;
       padding: 0;
       list-style: none;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
     }
 
     .rename-preview-list li {
-      padding: 6px 8px;
+      padding: 8px 10px;
       background: var(--bg);
       border: 1px solid var(--rule-soft);
       display: flex;
@@ -1033,15 +1171,15 @@
     }
 
     .contact-sheet {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+      margin-top: 0;
     }
 
     .contact-thumb {
       border: 1px solid var(--ink);
-      background: var(--tint);
+      background: var(--bg);
       aspect-ratio: 1 / 1;
       overflow: hidden;
       display: flex;
@@ -1049,15 +1187,19 @@
       justify-content: center;
       font-size: 0.75rem;
       text-align: center;
-      padding: 4px;
+      padding: 2px;
     }
 
     .contact-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(100%) contrast(1.1);
       display: block;
+      transition: transform 160ms ease;
+    }
+
+    .contact-thumb:hover img {
+      transform: scale(1.05);
     }
 
     .submission-log {
@@ -1422,21 +1564,23 @@
         <span class="eyebrow">(Yearbook Photo Call )</span>
         <h2 class="section-title">畢冊照片徵集</h2>
 
-        <div class="photo-single-col">
-          <div style="padding: 14px 16px; border: 1px solid var(--rule); background: var(--tint); font-size: 0.875rem;">
-            <strong class="tabular">檔名規範 ：</strong>請上傳目標檔案，並且告知31號你上傳了照片。
-          </div>
-
-          <div class="panel-box">
+        <div class="upload-studio">
+          <div class="upload-studio-main">
             <div class="panel-box-head">
               <h3>標註座號並上傳</h3>
               <span class="tabular" id="photo-count-label">(已登錄 0 筆)</span>
             </div>
 
-            <form id="photo-submit-form" style="display: flex; flex-direction: column; gap: 14px;">
-              <div class="field-row">
+            <div class="upload-steps">
+              <span><strong>01</strong> 輸入座號</span>
+              <span><strong>02</strong> 拖放或選取原圖</span>
+              <span><strong>03</strong> 點擊上傳</span>
+            </div>
+
+            <form id="photo-submit-form" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="photo-field-row">
                 <label class="field-label">
-                  座號 Seat No.（必填，用於檔名）
+                  座號 Seat No.（必填）
                   <input id="photo-seat" type="number" min="1" max="60" class="text-input tabular" required placeholder="例如：14" />
                 </label>
                 <label class="field-label">
@@ -1446,38 +1590,60 @@
               </div>
 
               <div id="photo-dropzone" class="file-drop">
-                <div style="font-weight: 700;">上傳多個照片或資料夾到此處</div>
+                <div class="upload-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                    <path d="M12 16V4M12 4L7 9M12 4L17 9M4 17v3h16v-3" />
+                  </svg>
+                </div>
+                <div style="font-weight: 900; font-size: 1rem;">上傳多個照片或資料夾到此處</div>
+                <div style="font-size: 0.8125rem; color: var(--muted);">
+                  點擊此區或拖放照片 · 原圖無損直傳（不壓縮畫質）
+                </div>
                 <div class="drive-picker-bar">
                   <button id="photo-pick-files-btn" type="button" class="drive-picker-btn">+ 新增檔案（可複選）</button>
                   <button id="photo-pick-folder-btn" type="button" class="drive-picker-btn">+ 選擇資料夾</button>
-                  <button id="photo-clear-queue-btn" type="button" class="btn-paren" style="font-size: 0.8125rem;">(清空佇列)</button>
                 </div>
                 <input id="photo-file-input" type="file" accept="image/*" multiple class="sr-only" />
                 <input id="photo-folder-input" type="file" webkitdirectory multiple class="sr-only" />
-
-                <div style="margin-top: 10px; font-size: 0.8125rem; color: var(--muted);">
-                  點擊此區或拖放照片 · 原圖無損直傳（不壓縮畫質）
-                </div>
-
-                <div id="photo-progress-wrap" class="upload-progress-wrap">
-                  <div class="upload-progress-track"><div id="photo-progress-fill" class="upload-progress-fill"></div></div>
-                </div>
-
-                <ul id="photo-rename-list" class="rename-preview-list" aria-live="polite"></ul>
-                <div id="photo-contact-sheet" class="contact-sheet" aria-live="polite"></div>
               </div>
 
-              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-                <span id="photo-receipt" class="tabular" style="font-size: 0.8125rem; color: var(--muted);"></span>
+              <div class="upload-action-bar">
+                <div style="display: flex; flex-direction: column; gap: 4px;">
+                  <span class="filename-chip">檔名預覽 <strong id="photo-filename-sample">922_XX_01.jpg</strong></span>
+                  <span id="photo-receipt" class="tabular" style="font-size: 0.8125rem; color: var(--muted);"></span>
+                </div>
                 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                  <button id="photo-download-renamed-btn" type="button" class="btn-secondary" style="padding: 10px 14px; font-size: 0.875rem;">下載</button>
+                  <button id="photo-download-renamed-btn" type="button" class="btn-secondary" style="padding: 10px 16px; font-size: 0.875rem;">下載</button>
                   <button type="submit" class="btn-primary">上傳↗</button>
                 </div>
               </div>
             </form>
-
-            <div id="photo-submissions-log" class="submission-log"></div>
           </div>
+
+          <aside class="upload-studio-tray" aria-label="Upload queue and submission log">
+            <div class="upload-rule-banner">
+              <strong class="tabular">檔名規範 ：</strong>請上傳目標檔案，並且告知31號你上傳了照片。
+            </div>
+
+            <div class="tray-section-head">
+              <span>上傳佇列 <span id="photo-queue-summary" class="tabular" style="color: var(--muted); font-weight: 400;">(0 個檔案)</span></span>
+              <button id="photo-clear-queue-btn" type="button" class="btn-paren" style="font-size: 0.75rem;">(清空佇列)</button>
+            </div>
+
+            <div id="photo-progress-wrap" class="upload-progress-wrap">
+              <div class="upload-progress-track"><div id="photo-progress-fill" class="upload-progress-fill"></div></div>
+            </div>
+
+            <div id="photo-contact-sheet" class="contact-sheet" aria-live="polite"></div>
+            <ul id="photo-rename-list" class="rename-preview-list" aria-live="polite"></ul>
+
+            <div class="upload-log-block">
+              <div class="tray-section-head" style="margin-bottom: 6px;">
+                <span>本次上傳紀錄</span>
+              </div>
+              <div id="photo-submissions-log" class="submission-log" style="margin-top: 0; border-top: 0; padding-top: 0;"></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -2242,9 +2408,21 @@
 
       function renderPhotoRenameList() {
         var ul = document.getElementById('photo-rename-list');
+        var sampleEl = document.getElementById('photo-filename-sample');
+        var summaryEl = document.getElementById('photo-queue-summary');
+        var sampleName = buildRenamedPhotoFilename({ name: 'photo.jpg' }, 0);
+        if (sampleEl) sampleEl.textContent = sampleName;
+
+        var totalBytes = 0;
+        state.selectedPhotoFiles.forEach(function (item) {
+          if (item && item.file && item.file.size) totalBytes += item.file.size;
+        });
+        if (summaryEl) {
+          summaryEl.textContent = '(' + state.selectedPhotoFiles.length + ' 個檔案' + (totalBytes ? ' · ' + formatBytes(totalBytes) : '') + ')';
+        }
+
         if (state.selectedPhotoFiles.length === 0) {
-          var sampleName = buildRenamedPhotoFilename({ name: 'photo.jpg' }, 0);
-          ul.innerHTML = '<li><span>範例檔名預覽</span><strong>' + escapeHtml(sampleName) + '</strong></li>';
+          ul.innerHTML = '<li style="color:var(--muted); justify-content:center; padding:18px 12px; border-style:dashed;">尚未選取照片 — 選取後將在此顯示自動改名預覽</li>';
           return;
         }
         var html = '';
@@ -2272,6 +2450,7 @@
       function renderPhotoContactSheet() {
         var sheet = document.getElementById('photo-contact-sheet');
         sheet.innerHTML = '';
+        sheet.style.display = state.selectedPhotoFiles.length ? 'grid' : 'none';
         state.selectedPhotoFiles.slice(0, 12).forEach(function (item) {
           var box = document.createElement('div');
           box.className = 'contact-thumb';
@@ -2317,7 +2496,7 @@
         var log = document.getElementById('photo-submissions-log');
         document.getElementById('photo-count-label').textContent = '(已登錄 ' + state.photos.length + ' 筆)';
         if (state.photos.length === 0) {
-          log.innerHTML = '<div class="empty-state" style="margin-top:8px;"><span>目前尚無投稿紀錄，歡迎成為第一位上傳的 922 同學。</span></div>';
+          log.innerHTML = '<div style="padding: 8px 0; font-size: 0.8125rem; color: var(--muted);">目前尚無投稿紀錄，歡迎成為第一位上傳的 922 同學。</div>';
           return;
         }
         var html = '';
