@@ -2173,7 +2173,7 @@
         votedFilmIds: readStore('grad922_voted'),
         photos: [],
         selectedPhotoFiles: [],
-        films: [],
+        films: readStore('grad922_films'),
         heroMode: 'dither',
         badge: {
           name: '922 畢業生',
@@ -2724,11 +2724,13 @@
         var html = '';
         state.selectedPhotoFiles.forEach(function (item, idx) {
           var targetName = buildRenamedPhotoFilename(item.file, idx);
+          var overLimit = item.file && item.file.size > 4.4 * 1024 * 1024;
+          var sizeNote = overLimit ? ' · 超過 4.4MB 上限' : '';
           html += '<li>' +
-            '<span>' + escapeHtml(item.file.name) + ' (' + formatBytes(item.file.size) + ') → <strong>' + escapeHtml(targetName) + '</strong></span>' +
+            '<span>' + escapeHtml(item.file.name) + ' (' + formatBytes(item.file.size) + sizeNote + ') → <strong>' + escapeHtml(targetName) + '</strong></span>' +
             '<span style="display:inline-flex; align-items:center; gap:8px;">' +
             '<span>' + escapeHtml(item.status) + '</span>' +
-            (item.status === '待上傳' ? '<button type="button" class="queue-remove-btn" data-remove-photo="' + idx + '" aria-label="移除檔案">×</button>' : '') +
+            (item.status !== '已上傳 ✓' && item.status.indexOf('直傳中') !== 0 ? '<button type="button" class="queue-remove-btn" data-remove-photo="' + idx + '" aria-label="移除檔案">×</button>' : '') +
             '</span>' +
             '</li>';
         });
@@ -2790,7 +2792,8 @@
 
       function renderPhotoLog() {
         var log = document.getElementById('photo-submissions-log');
-        document.getElementById('photo-count-label').textContent = '(已登錄 ' + state.photos.length + ' 筆)';
+        var totalLabel = state.apiTotalPhotos ? Math.max(state.photos.length, state.apiTotalPhotos) : state.photos.length;
+        document.getElementById('photo-count-label').textContent = '(已登錄 ' + totalLabel + ' 筆)';
         if (state.photos.length === 0) {
           log.innerHTML = '<div style="padding: 8px 0; font-size: 0.8125rem; color: var(--muted);">目前尚無投稿紀錄，歡迎成為第一位上傳的 922 同學。</div>';
           return;
@@ -2804,7 +2807,36 @@
         log.innerHTML = html;
       }
 
-      document.getElementById('photo-seat').addEventListener('input', renderPhotoRenameList);
+      function syncSeatAcrossSections(rawVal) {
+        var seatStr = String(rawVal || '').trim();
+        try {
+          if (seatStr) window.localStorage.setItem('grad922_seat', seatStr);
+          else window.localStorage.removeItem('grad922_seat');
+        } catch (e) {}
+        var padded = padSeat(seatStr);
+        var filmSeatEl = document.getElementById('film-seat');
+        if (filmSeatEl && !filmSeatEl.value && seatStr) {
+          filmSeatEl.value = seatStr;
+          updateFilmFilenamePreview();
+        }
+        var badgeHandleEl = document.getElementById('badge-handle');
+        if (badgeHandleEl && padded !== 'XX' && /^CLASS 922 · #\d{2}$/.test(badgeHandleEl.value)) {
+          badgeHandleEl.value = 'CLASS 922 · #' + padded;
+          state.badge.handle = badgeHandleEl.value;
+          if (typeof renderBadgeCanvas === 'function') renderBadgeCanvas();
+        }
+      }
+
+      document.getElementById('photo-seat').addEventListener('input', function (e) {
+        syncSeatAcrossSections(e.target.value);
+        renderPhotoRenameList();
+      });
+
+      var savedSeat = '';
+      try { savedSeat = window.localStorage.getItem('grad922_seat') || ''; } catch (e) {}
+      if (savedSeat) {
+        document.getElementById('photo-seat').value = savedSeat;
+      }
 
       var photoFileInput = document.getElementById('photo-file-input');
       var photoFolderInput = document.getElementById('photo-folder-input');
@@ -2823,6 +2855,8 @@
         state.selectedPhotoFiles = [];
         document.getElementById('photo-progress-wrap').classList.remove('is-active');
         document.getElementById('photo-receipt').textContent = '';
+        var submitBtn = document.querySelector('#photo-submit-form button[type="submit"]');
+        if (submitBtn) submitBtn.textContent = '上傳↗';
         renderPhotoQueueUI();
       });
 
@@ -2872,16 +2906,25 @@
         document.getElementById('photo-receipt').textContent = '已匯出 ' + state.selectedPhotoFiles.length + ' 個含座號檔名檔案';
       });
 
+      var isPhotoUploading = false;
       document.getElementById('photo-submit-form').addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (isPhotoUploading) return;
         var seat = padSeat(document.getElementById('photo-seat').value);
         var cap = document.getElementById('photo-caption').value.trim() || '922 畢冊投稿';
         var receiptEl = document.getElementById('photo-receipt');
+        var submitBtn = document.querySelector('#photo-submit-form button[type="submit"]');
         if (seat === 'XX') return;
 
         if (state.selectedPhotoFiles.length === 0) {
           receiptEl.textContent = '請先拖曳或選擇至少一張照片';
           return;
+        }
+
+        isPhotoUploading = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '上傳中…';
         }
 
         var progressWrap = document.getElementById('photo-progress-wrap');
@@ -2891,6 +2934,8 @@
 
         var total = state.selectedPhotoFiles.length;
         var completed = 0;
+        var successCount = 0;
+        var failCount = 0;
         var nextIndex = 0;
         var concurrency = 3;
 
@@ -2898,7 +2943,12 @@
           while (nextIndex < total) {
             var idx = nextIndex++;
             var item = state.selectedPhotoFiles[idx];
-            if (!item || item.status === '已上傳 ✓') continue;
+            if (!item) continue;
+            if (item.status === '已上傳 ✓') {
+              completed += 1;
+              successCount += 1;
+              continue;
+            }
 
             var targetName = buildRenamedPhotoFilename(item.file, idx);
             item.status = '準備上傳…';
@@ -2938,9 +2988,11 @@
 
               var photoId = (resJson.photo && resJson.photo.id) ? resJson.photo.id : ('922-PHO-' + seat + '-' + idx);
               item.status = '已上傳 ✓';
+              successCount += 1;
               state.photos.unshift({ id: photoId, seat: seat, caption: cap, filename: targetName });
             } catch (err) {
               item.status = '失敗：' + (err.message || '請確認 922OS API 連線');
+              failCount += 1;
             }
 
             completed += 1;
@@ -2957,9 +3009,41 @@
         }
         await Promise.all(workers);
 
-        receiptEl.textContent = '完成：' + completed + ' / ' + total + ' 個原圖已上傳至 922OS 相簿 API';
-        document.getElementById('photo-caption').value = '';
+        isPhotoUploading = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = failCount > 0 ? '重試失敗項目 ↗' : '上傳↗';
+        }
+        receiptEl.textContent = failCount > 0
+          ? '完成：成功 ' + successCount + ' 個，失敗 ' + failCount + ' 個（可點擊重試）'
+          : '完成：' + successCount + ' / ' + total + ' 個原圖已上傳至 922OS 相簿 API';
+        if (failCount === 0) document.getElementById('photo-caption').value = '';
       });
+
+      // 非同步載入 922OS API 近期投稿紀錄（不阻塞首屏，離線時靜默忽略）
+      if (typeof fetch === 'function') {
+        fetch(API_BASE_URL + '/photos?album=' + encodeURIComponent(TARGET_ALBUM) + '&limit=6&include_image=false')
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.photos)) return;
+            state.apiTotalPhotos = typeof data.total === 'number' ? data.total : data.photos.length;
+            if (state.photos.length === 0 && data.photos.length > 0) {
+              state.photos = data.photos.map(function (p) {
+                var authorMatch = String(p.author || '').match(/(\d{1,2})/);
+                var capText = String(p.caption || '');
+                var fileMatch = capText.match(/^\[([^\]]+)\]\s*(.*)$/);
+                return {
+                  id: p.id || '',
+                  seat: authorMatch ? padSeat(authorMatch[1]) : '922',
+                  filename: fileMatch ? fileMatch[1] : '922_upload',
+                  caption: fileMatch ? fileMatch[2] : capText
+                };
+              });
+            }
+            renderPhotoLog();
+          })
+          .catch(function () {});
+      }
 
       // 7. 畢業影片剪輯徵選：含座號檔名預覽與投票
       function updateFilmFilenamePreview() {
@@ -3027,6 +3111,7 @@
         var id = 'f' + Date.now();
         var filename = '922_' + seat + '.mp4';
         state.films.unshift({ id: id, seat: seat, title: title, category: cat, duration: dur, filename: filename, votes: 1 });
+        writeStore('grad922_films', state.films);
         document.getElementById('film-title').value = '';
         renderFilmQueue();
       });
@@ -3202,10 +3287,15 @@
       });
 
       document.getElementById('badge-download-btn').addEventListener('click', function () {
+        var btn = this;
         var link = document.createElement('a');
         link.download = '922-grad-pass-' + state.badge.seed + '.png';
         link.href = badgeCanvas.toDataURL('image/png');
         link.click();
+        btn.textContent = '已下載紀念證 ✓';
+        window.setTimeout(function () {
+          btn.textContent = '下載黑白紀念證 PNG';
+        }, 1800);
       });
 
       document.getElementById('badge-copy-serial-btn').addEventListener('click', function () {
@@ -3226,6 +3316,7 @@
       renderSchedule();
       renderPhotoRenameList();
       renderPhotoLog();
+      if (savedSeat) syncSeatAcrossSections(savedSeat);
       updateFilmFilenamePreview();
       renderFilmQueue();
       renderBadgeCanvas();
